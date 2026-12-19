@@ -1,0 +1,6 @@
+{
+  "name": "SaathiLens",
+  "description": "Mobile-first civic document and Indian government scheme assistant powered by Gemini Live and RAG.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
