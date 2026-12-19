@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>SaathiLens — Scheme &amp; Document Helper</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="phone-shell">
+    <header class="top-bar">
+      <div class="brand-wrap">
+        <span id="statusDot" class="brand-dot"></span>
+        <div>
+          <div class="brand-title">SaathiLens</div>
+          <div id="statusText" class="status-text">Ready</div>
+        </div>
+      </div>
+      <button id="langChip" class="lang-chip" type="button" title="Switch spoken language">
+        हिन्दी • HI
+      </button>
+    </header>
+
+    <div id="errorBanner" class="error-banner" hidden>
+      <span id="errorText"></span>
+      <button id="dismissErrorBtn" class="lang-chip" type="button">OK</button>
+    </div>
+
+    <main class="screens">
+      <!-- 1. Scan Screen -->
+      <section id="screen-scan" class="screen screen-scan active" aria-label="Scan">
+        <div class="camera-stage">
+          <video id="cameraPreview" autoplay playsinline muted></video>
+          <div class="scan-frame" aria-hidden="true"></div>
+          <div class="scan-hint">
+            <span id="scanPromptText">Point camera at a notice &amp; tap Start</span>
+            <a class="sample-link" href="/sample-notice.html" target="_blank" rel="noopener">Sample Notice</a>
+          </div>
+          <div id="liveCaptionBar" class="live-caption-bar">
+            Tap <strong>Start Talking</strong> and ask in हिन्दी, मराठी, or English.
+          </div>
+          <div class="scan-controls">
+            <button id="micBtn" class="mic-btn" type="button">
+              <span id="micBtnLabel">Start Talking</span>
+            </button>
+            <button id="camToggleBtn" class="cam-toggle-btn" type="button">Cam On</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Explanation & Citations Screen -->
+      <section id="screen-explain" class="screen" aria-label="Explanation">
+        <h2 class="section-title">Explanation &amp; Sources</h2>
+        <div class="card">
+          <div class="muted" style="margin-bottom:6px;">Latest Answer</div>
+          <div id="explainAnswer" class="transcript-box">
+            Point at a document or ask about PM-KISAN, Ayushman Bharat PM-JAY, or Majhi Ladki Bahin Yojana.
+          </div>
+          <div class="verify-note">
+            Note: SaathiLens explains official guidelines in simple words and does not give legal or financial advice. Please verify final rules with the official office.
+          </div>
+        </div>
+
+        <h3 class="section-title" style="font-size:1.05rem;">Cited Official Guidelines</h3>
+        <div id="citationsList">
+          <div class="card muted">Citations (scheme, page, and official link) will appear here when a scheme is referenced.</div>
+        </div>
+      </section>
+
+      <!-- 3. Checklist Screen -->
+      <section id="screen-checklist" class="screen" aria-label="Checklist">
+        <h2 class="section-title">Eligibility &amp; Form Checklist</h2>
+        <div id="checklistContainer">
+          <div class="card muted">
+            Ask "Am I eligible?" or "How do I apply?" during your live session to generate a tappable checklist here.
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Handoff Screen -->
+      <section id="screen-handoff" class="screen" aria-label="Ask a Human Helper">
+        <h2 class="section-title">Human Helper Handoff</h2>
+        <div id="handoffContainer">
+          <div class="card muted">
+            If a question falls outside the verified guidelines, SaathiLens will pause guessing and show a human-helper card here.
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Screens">
+      <button class="nav-btn active" data-screen="scan" type="button">
+        Scan<span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-screen="explain" type="button">
+        Explain<span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-screen="checklist" type="button">
+        Checklist<span class="nav-dot"></span>
+      </button>
+      <button class="nav-btn" data-screen="handoff" type="button">
+        Helper<span class="nav-dot"></span>
+      </button>
+    </nav>
+  </div>
+
+  <canvas id="frameCanvas" hidden></canvas>
+  <script src="/app.js"></script>
+</body>
+</html>

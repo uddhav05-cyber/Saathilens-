@@ -1,0 +1,17 @@
+[
+  {
+    "filename": "pm_kisan_guidelines.pdf",
+    "scheme": "PM-KISAN",
+    "source_url": "https://pmkisan.gov.in/Documents/OPERATIONAL%20GUIDELINES.pdf"
+  },
+  {
+    "filename": "pm_jay_guidelines.pdf",
+    "scheme": "Ayushman Bharat PM-JAY",
+    "source_url": "https://hem.nha.gov.in/BeneficiaryIdentification.pdf"
+  },
+  {
+    "filename": "ladki_bahin_guidelines.pdf",
+    "scheme": "Mukhyamantri Majhi Ladki Bahin Yojana",
+    "source_url": "https://gr.maharashtra.gov.in/Site/Upload/Government%20Resolutions/English/202406281814018230.pdf"
+  }
+]
