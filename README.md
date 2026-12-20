@@ -1,48 +1,52 @@
 # SaathiLens
 
-**Understand documents. Discover your benefits.**
+**Understand a government notice, hear what to do next and check scheme eligibility in English, Hindi (हिन्दी) or Marathi (मराठी).**
 
-- **Live Demo (Google Cloud Run — `asia-south1`)**: https://saathilens-72961715054.asia-south1.run.app
-- **Health Endpoint**: https://saathilens-72961715054.asia-south1.run.app/health
+[Open SaathiLens](https://saathilens-72961715054.asia-south1.run.app/) · [Deployment guide](DEPLOYMENT.md) · [Service health](https://saathilens-72961715054.asia-south1.run.app/health)
 
-Multilingual AI-powered Indian citizen assistant built with **Google Gemini** (`gemini-4-live`, `gemini-3.8-flash` / `gemini-3.5-flash-lite`, `gemini-embedding-2`), **FastAPI**, and **Cloud Run**. Supports **English**, **Hindi (हिन्दी)**, and **Marathi (मराठी)** across mobile, tablet, and desktop browsers.
+A notice says your application needs a correction. What is missing? Where should you take it? How much time do you have? SaathiLens turns a photo or PDF into a plain-language explanation and a checklist you can work through on your phone.
 
----
+## Try it in two minutes
 
-## Core Features
+You can explore the app as a guest without uploading personal documents.
 
-1. **Smart Document Scanner**: Rear-camera live capture, multi-page scan queue (up to 4 pages), gallery photo & PDF upload, 90° rotation, client-side blur/lighting checks, low-bandwidth compression, explicit consent before cloud processing, and honest 5-stage analysis states.
-2. **Document Intelligence**: Answers 5 key questions immediately (*What is this? Why did I receive it? What do I need to do? When? What happens if I ignore it?*), plain-language audio playback, masked PII numbers, interactive action checklist with copy/share, **Form-Filling Assistant**, and expandable **Source Evidence**.
-3. **Verified Government Scheme Discovery (11 Central & Maharashtra Schemes)**: Natural-language multilingual search, 10 categories, benefit-type clarity (Direct Assistance, Loan, Insurance, Subsidy, Scholarship, Pension), **Personalised Benefits Matcher** (transparent rules, no fake match percentages), one-question-at-a-time **Deterministic Eligibility Engine**, and **Smart Document Preparation Checklist**.
-4. **Saathi Voice & Text Assistant**: Push-to-talk speech transcription + editable input, spoken TTS with Stop & Replay, grounded `"Why this answer?"` citations, strict refusal when evidence is insufficient, plus **Gemini 4 Live** (`/live`) real-time bidirectional voice mode.
-5. **Demo Mode**: 5 clearly labelled synthetic sample documents (fictional data) plus an explicitly labelled **Offline Demo Fallback** if live Gemini APIs experience transient load.
+1. Open **Scan → Try Offline Sample Demo**. The sample Maharashtra notice shows a deadline and the most important action. This example uses a prevalidated result.
+2. Select **Listen to explanation**, then open the checklist. Expand **Official source & evidence** to inspect the source.
+3. Open **Ask Saathi** and ask “कोणती कागदपत्रे लागतील?” (Which documents will I need?). Live questions require a network connection.
+4. In **Schemes**, search for *I am a farmer in Maharashtra*. Compare PM-KISAN and Namo Shetkari, then choose **Check my eligibility** on PM-KISAN to see how the questions work.
 
----
-
-## Architecture
+## How it works
 
 ```mermaid
-flowchart LR
-    UI["Responsive Web App (EN / HI / MR)\nHome | Schemes | Scan | My Files | Profile + Ask Saathi"]
-    API["FastAPI Backend (Python 3.11)"]
-    Live["Gemini 4 Live (v1beta)\ngemini-4-live"]
-    DocAI["Gemini Multimodal Structured JSON\ngemini-3.8-flash + fallback"]
-    RAG["In-Memory Vector Index (41 PDF chunks)\ngemini-embedding-2"]
-    Cat["Verified 11-Scheme Catalogue\n& Deterministic Eligibility Engine"]
-
-    UI -- "HTTPS REST (Multipart / JSON)" --> API
-    UI -- "WS /live (16kHz PCM + 24kHz PCM)" --> API
-    API --> Live
-    API --> DocAI
-    API --> RAG
-    API --> Cat
+flowchart TD
+    Web["Web app · English, Hindi, Marathi"] --> API["FastAPI on Cloud Run"]
+    API --> Scan["Gemini document analysis"]
+    API --> Voice["Live voice and text questions"]
+    API --> Rules["Scheme catalogue and eligibility rules"]
+    Scan --> Plan["Summary, deadlines and checklist"]
+    Voice --> Search["Retrieve official guideline passages"]
+    Search --> Answer["Explanation with sources"]
+    Rules --> Result["Criteria met, unmet or unknown"]
 ```
 
----
+| Feature | Implementation |
+| --- | --- |
+| Document scanning | Capture up to four pages or upload an image or PDF. The browser checks image quality and asks for consent before cloud analysis. |
+| Document analysis | Gemini extracts structured fields for the summary, form guidance and action checklist. |
+| Voice and text | Ask Saathi supports editable speech transcripts and spoken replies. The `/live` WebSocket supports two-way voice conversations. |
+| Source retrieval | Gemini embeddings index 41 passages from PM-KISAN, PM-JAY and Majhi Ladki Bahin guidelines. The broader catalogue covers 11 central and Maharashtra schemes. |
+| Eligibility | Explicit rules evaluate each answer. Missing information stays visible so users can see what still needs verification. |
 
-## Setup & Run Locally
+## Scope and privacy
+
+Gemini explains the evidence. The rule engine checks stated criteria. **Only the relevant government authority can confirm eligibility or approve an application.** SaathiLens is an independent project.
+
+Use sample documents for demonstrations. Check the original notice and official portal before acting on a deadline or submitting documents. The app masks sensitive identifiers in displayed results.
+
+## Run locally
 
 ```bash
+git clone https://github.com/uddhav05-cyber/Saathilens-.git saathilens
 cd saathilens
 python -m venv .venv
 # Windows PowerShell: .\.venv\Scripts\Activate.ps1
@@ -56,13 +60,17 @@ cp .env.example .env
 python -m backend.scripts.ingest
 
 # Run locally
-uvicorn backend.app.main:app --host 0.0.0.0 --port 8080
+uvicorn backend.app.main:app --host 127.0.0.1 --port 8080
 ```
 
 - Health check: `http://localhost:8080/health`
 - Web app: `http://localhost:8080/`
 
+Keep `.env` private. Never commit your API key.
+
 ## Deploy to Cloud Run
+
+The example below allows public access. Configure the API key in Secret Manager and grant the runtime service account access before deploying.
 
 See [DEPLOYMENT.md](DEPLOYMENT.md) for both the Docker Compose (`gcloud run compose up compose.yaml`) and Secret Manager workflows.
 
@@ -79,13 +87,3 @@ gcloud run deploy saathilens \
   --set-env-vars "GEMINI_LIVE_MODEL=gemini-4-live,GEMINI_FAST_MODEL=gemini-3.8-flash,GEMINI_FALLBACK_MODEL=gemini-3.5-flash-lite,GEMINI_EMBED_MODEL=gemini-embedding-2,RAG_SIMILARITY_THRESHOLD=0.68,RAG_TOP_K=4" \
   --set-secrets "GEMINI_API_KEY=GEMINI_API_KEY:latest"
 ```
-
----
-
-## 2-Minute Demonstration Flow
-
-1. **Select Marathi (`मरा`)** in the top header — the entire interface switches to Marathi.
-2. **Open Sample 5 (`मराठी सरकारी सूचना — लाडकी बहीण योजना`)** on Home.
-3. **Review Document Intelligence**: Show all 5 answers, extracted `31 डिसेंबर 2026` deadline & `₹1,500` benefit, tap **स्पष्टीकरण ऐका** (Listen), check off step 1, and expand **हे उत्तर का? — मूळ कागदपत्र पुरावा**.
-4. **Ask Saathi a follow-up** (`"या योजनेसाठी मला कोणती कागदपत्रे लागतील?"`) — show the grounded reply and expandable official citations.
-5. **Discover & Check Eligibility**: Open **योजना (Schemes)** → tap **माझ्यासाठी योजना शोधा** (Find schemes for me) or open **PM-KISAN / लाडकी बहीण** → step through the 1-question-at-a-time **Eligibility Wizard** → show the deterministic Passed/Failed/Unknown breakdown, **Smart Document Checklist**, and official source link.
