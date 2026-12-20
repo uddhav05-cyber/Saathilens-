@@ -1,0 +1,39 @@
+services:
+  saathilens:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-8080}:8080"
+    cpus: "1"
+    mem_limit: "1g"
+    environment:
+      PORT: "8080"
+      GEMINI_LIVE_MODEL: "${GEMINI_LIVE_MODEL:-gemini-4-live}"
+      GEMINI_FAST_MODEL: "${GEMINI_FAST_MODEL:-gemini-3.8-flash}"
+      GEMINI_FALLBACK_MODEL: "${GEMINI_FALLBACK_MODEL:-gemini-3.5-flash-lite}"
+      GEMINI_EMBED_MODEL: "${GEMINI_EMBED_MODEL:-gemini-embedding-2}"
+      RAG_SIMILARITY_THRESHOLD: "${RAG_SIMILARITY_THRESHOLD:-0.68}"
+      RAG_TOP_K: "${RAG_TOP_K:-4}"
+      GEMINI_API_KEY_FILE: "/run/secrets/gemini_api_key"
+    secrets:
+      - gemini_api_key
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8080/health', timeout=3)",
+        ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    restart: unless-stopped
+    x-google-cloudrun:
+      ingress-container: true
+
+secrets:
+  gemini_api_key:
+    file: ${GEMINI_API_KEY_SECRET_FILE:-./secrets/gemini_api_key.txt}

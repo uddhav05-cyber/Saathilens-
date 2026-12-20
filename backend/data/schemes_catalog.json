@@ -1,0 +1,822 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "Pradhan Mantri Kisan Samman Nidhi (PM-KISAN)",
+    "name_hi": "प्रधानमंत्री किसान सम्मान निधि (PM-KISAN)",
+    "name_mr": "प्रधानमंत्री किसान सन्मान निधी (PM-KISAN)",
+    "department": "Ministry of Agriculture & Farmers Welfare, Government of India",
+    "level": "central",
+    "state": "All India",
+    "categories": ["agriculture", "financial_assistance"],
+    "benefit_type": "direct_financial_assistance",
+    "benefit_amount": "₹6,000 per year (three ₹2,000 DBT installments every 4 months)",
+    "benefit_summary": "Direct income support of ₹6,000/year transferred to Aadhaar-seeded bank accounts of eligible landholding farmer families.",
+    "benefit_summary_hi": "पात्र भूमिधारक किसान परिवारों के आधार-लिंक्ड बैंक खाते में ₹6,000 प्रति वर्ष (तीन ₹2,000 की किस्तें) सीधे भेजे जाते हैं।",
+    "benefit_summary_mr": "पात्र शेतकरी कुटुंबांच्या आधार-संलग्न बँक खात्यात वर्षाला ₹6,000 (₹2,000 चे तीन हप्ते) थेट जमा केले जातात.",
+    "description": "Central sector direct benefit transfer scheme providing financial support to landholding farmer families for agricultural inputs and household needs.",
+    "description_hi": "भूमिधारक किसान परिवारों को खेती और घरेलू जरूरतों के लिए सालाना ₹6,000 की सीधी आर्थिक सहायता देने वाली केंद्र सरकार की योजना।",
+    "description_mr": "शेतीसाठी व घरगुती खर्चासाठी पात्र शेतकरी कुटुंबांना वर्षाला ₹6,000 थेट आर्थिक मदत देणारी केंद्र सरकारची योजना.",
+    "application_availability": "Open year-round online (pmkisan.gov.in) and via CSC / local agriculture office",
+    "eligibility_rules": [
+      "Farmer family (husband, wife, and minor children) owning cultivable agricultural land as per state/UT land records.",
+      "Must complete Aadhaar e-KYC and have an Aadhaar-seeded, NPCI DBT-enabled bank account.",
+      "Must not fall under higher economic status exclusion categories."
+    ],
+    "exclusions": [
+      "Institutional landholders.",
+      "Any family member who paid income tax in the last assessment year.",
+      "Serving or retired regular Central/State government employees and PSU staff (except Multi-Tasking Staff / Class IV / Group D).",
+      "Superannuated pensioners receiving ₹10,000 or more per month (except Group D).",
+      "Former/present constitutional post holders, MPs, MLAs, Ministers, Mayors, and registered professionals (doctors, engineers, lawyers, CAs, architects)."
+    ],
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "name": "Aadhaar Card (linked to active mobile for e-KYC)",
+        "requirement": "required",
+        "why": "Mandatory for beneficiary identity verification and DBT deduplication.",
+        "where_to_get": "UIDAI Aadhaar Seva Kendra or myaadhaar.uidai.gov.in"
+      },
+      {
+        "id": "land_record",
+        "name": "Cultivable Land Ownership Record (7/12 extract / 8-A / Khatauni)",
+        "requirement": "required",
+        "why": "Confirms cultivable agricultural land in the farmer family's name.",
+        "where_to_get": "Talathi / Patwari office or state Bhulekh / Mahabhulekh portal"
+      },
+      {
+        "id": "bank_dbt",
+        "name": "Aadhaar-seeded Bank Passbook (NPCI DBT enabled)",
+        "requirement": "required",
+        "why": "Installments are transferred solely via Aadhaar-based DBT.",
+        "where_to_get": "Your home bank branch or India Post Payments Bank"
+      },
+      {
+        "id": "ration_card",
+        "name": "Ration Card / Family ID",
+        "requirement": "conditional",
+        "why": "Requested by several states to confirm single-family unit membership.",
+        "where_to_get": "Tehsil Food & Civil Supplies office or Aaple Sarkar"
+      }
+    ],
+    "application_steps": [
+      "Confirm your cultivable land record (7/12 / Khatauni) is updated and Aadhaar is seeded with your bank for NPCI DBT.",
+      "Register via 'New Farmer Registration' on pmkisan.gov.in or visit your nearest Common Service Centre (CSC) / Talathi office.",
+      "Complete mandatory PM-KISAN e-KYC via OTP on the portal or biometric scan at CSC.",
+      "Track verification and installment releases under 'Know Your Status' on pmkisan.gov.in."
+    ],
+    "official_url": "https://pmkisan.gov.in/",
+    "source_url": "https://pmkisan.gov.in/Documents/OPERATIONAL%20GUIDELINES.pdf",
+    "source_title": "PM-KISAN Operational Guidelines (Ministry of Agriculture & Farmers Welfare)",
+    "source_excerpt": "Income support of Rs. 6,000/- per year in three equal instalments of Rs. 2,000/- each to eligible landholding farmer families, subject to exclusion criteria including income tax payers and institutional landholders.",
+    "page_ref": "Pages 1–3",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["farmer", "kisan", "shetkari", "agriculture", "land", "6000", "2000", "ekyc", "7/12", "किसान", "खेती", "शेतकरी", "शेती"],
+    "eligibility_questions": [
+      { "key": "owns_land", "type": "boolean", "en": "Does your family own cultivable agricultural land in official land records (such as 7/12 or Khatauni)?", "hi": "क्या आपके परिवार के नाम सरकारी रिकॉर्ड (जैसे 7/12 या खतौनी) में खेती की जमीन है?", "mr": "तुमच्या कुटुंबाच्या नावावर सरकारी नोंदीत (जसे ७/१२ उतारा) लागवडीयोग्य शेतजमीन आहे का?" },
+      { "key": "tax_payer", "type": "boolean", "en": "Did anyone in your immediate family pay income tax in the last assessment year?", "hi": "क्या आपके परिवार के किसी सदस्य ने पिछले वर्ष इनकम टैक्स भरा है?", "mr": "तुमच्या कुटुंबातील कोणी मागील आर्थिक वर्षात आयकर (Income Tax) भरला आहे का?" },
+      { "key": "govt_employee", "type": "boolean", "en": "Is anyone in your family a serving/retired government officer (other than Group D / Class IV) or institutional landholder?", "hi": "क्या परिवार में कोई सरकारी कर्मचारी/अधिकारी (ग्रुप डी को छोड़कर) या संस्थागत भूमिधारक है?", "mr": "कुटुंबात कोणी सरकारी अधिकारी/कर्मचारी (गट ड सोडून) किंवा संस्थात्मक जमीनधारक आहे का?" },
+      { "key": "bank_aadhaar_seeded", "type": "boolean", "en": "Is your bank account linked to Aadhaar for DBT (Direct Benefit Transfer)?", "hi": "क्या आपका बैंक खाता डीबीटी (DBT) के लिए आधार से जुड़ा है?", "mr": "तुमचे बँक खाते DBT साठी आधारशी संलग्न आहे का?" }
+    ]
+  },
+  {
+    "id": "pm-jay",
+    "name": "Ayushman Bharat Pradhan Mantri Jan Arogya Yojana (AB PM-JAY)",
+    "name_hi": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (PM-JAY)",
+    "name_mr": "आयुष्मान भारत प्रधानमंत्री जन आरोग्य योजना (PM-JAY)",
+    "department": "National Health Authority (NHA), Ministry of Health & Family Welfare",
+    "level": "central",
+    "state": "All India",
+    "categories": ["healthcare", "senior_citizens", "social_security"],
+    "benefit_type": "insurance_coverage",
+    "benefit_amount": "Up to ₹5,00,000 per family per year (cashless hospitalisation cover — not cash payout)",
+    "benefit_summary": "Cashless secondary and tertiary hospitalisation cover up to ₹5 lakh per family per year at empanelled hospitals. Citizens aged 70+ qualify under Vay Vandana regardless of income.",
+    "benefit_summary_hi": "सूचीबद्ध अस्पतालों में प्रति परिवार ₹5 लाख/वर्ष तक कैशलेस इलाज (नकद भुगतान नहीं)। 70+ वर्ष के सभी वरिष्ठ नागरिक आय सीमा के बिना पात्र हैं।",
+    "benefit_summary_mr": "नोंदणीकृत रुग्णालयांमध्ये प्रति कुटुंब वर्षाला ₹5 लाखांपर्यंत कॅशलेस उपचार (रोख रक्कम नाही). ७०+ ज्येष्ठ नागरिक उत्पन्नाच्या अटीशिवाय पात्र आहेत.",
+    "description": "National public health assurance scheme covering hospitalisation, surgeries, diagnostics, and pre/post-hospitalisation care with zero premium for eligible households.",
+    "description_hi": "पात्र परिवारों और 70+ वरिष्ठ नागरिकों को अस्पताल में भर्ती और ऑपरेशन के लिए ₹5 लाख तक का निःशुल्क स्वास्थ्य कवच।",
+    "description_mr": "पात्र कुटुंबे आणि ७०+ ज्येष्ठ नागरिकांसाठी रुग्णालयातील उपचारांचा ₹5 लाखांपर्यंतचा मोफत आरोग्य विमा.",
+    "application_availability": "Open year-round via beneficiary.nha.gov.in, Ayushman App, CSC, or Ayushman Mitra at empanelled hospitals",
+    "eligibility_rules": [
+      "Household listed in SECC 2011 rural/urban deprivation categories or state-integrated NFSA / Priority / Antyodaya ration card database.",
+      "All Indian citizens aged 70 years and above are eligible for Ayushman Vay Vandana Card regardless of income.",
+      "No cap on family size or pre-existing conditions from day one."
+    ],
+    "exclusions": [
+      "Outpatient (OPD) routine doctor visits without hospitalisation (unless part of specific covered daycare packages).",
+      "Non-empanelled private hospitals.",
+      "Households under age 70 who are not listed in SECC 2011 or eligible state databases."
+    ],
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "name": "Aadhaar Card (for e-KYC)",
+        "requirement": "required",
+        "why": "Used to verify identity, age (especially 70+), and generate the Ayushman Card.",
+        "where_to_get": "UIDAI Aadhaar Seva Kendra"
+      },
+      {
+        "id": "ration_card",
+        "name": "Ration Card / NFSA Family ID (for under-70 applicants)",
+        "requirement": "conditional",
+        "why": "Establishes family eligibility in SECC / state NFSA beneficiary database.",
+        "where_to_get": "Tehsil Food & Civil Supplies office"
+      },
+      {
+        "id": "mobile",
+        "name": "Active Mobile Number",
+        "requirement": "required",
+        "why": "Needed for OTP verification on beneficiary.nha.gov.in or Ayushman App.",
+        "where_to_get": "User's own active mobile connection"
+      }
+    ],
+    "application_steps": [
+      "Visit beneficiary.nha.gov.in or open the official Ayushman App (or call toll-free 14555).",
+      "Search eligibility using your mobile number, Aadhaar, or Ration Card / Family ID.",
+      "Complete Aadhaar e-KYC via OTP or biometric verification at a CSC or hospital Ayushman Mitra desk.",
+      "Download your Ayushman Card and present it at any empanelled hospital for cashless admission."
+    ],
+    "official_url": "https://beneficiary.nha.gov.in/",
+    "source_url": "https://hem.nha.gov.in/BeneficiaryIdentification.pdf",
+    "source_title": "AB PM-JAY Beneficiary Identification Guidelines (National Health Authority)",
+    "source_excerpt": "Beneficiary identification is carried out based on SECC 2011 / state-defined eligible databases and Aadhaar e-KYC authentication through BIS / Ayushman Mitra for cashless hospitalisation cover up to Rs. 5 lakh per family per year.",
+    "page_ref": "Pages 1–8",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["health", "hospital", "medical", "ayushman", "pmjay", "insurance", "senior", "70", "इलाज", "अस्पताल", "आयुष्मान", "आरोग्य", "रुग्णालय"],
+    "eligibility_questions": [
+      { "key": "age", "type": "number", "en": "What is the applicant's age (in years)?", "hi": "आवेदक की उम्र (वर्षों में) कितनी है?", "mr": "अर्जदाराचे वय (वर्षांमध्ये) किती आहे?" },
+      { "key": "has_ration_card", "type": "boolean", "en": "Does your family have a BPL, Antyodaya, or Priority Ration Card (or appear in the SECC 2011 list)?", "hi": "क्या आपके परिवार के पास बीपीएल/अंत्योदय/प्राथमिकता राशन कार्ड है या नाम SECC 2011 सूची में है?", "mr": "तुमच्या कुटुंबाकडे BPL, अंत्योदय किंवा प्राधान्य रेशन कार्ड आहे का (किंवा SECC 2011 यादीत नाव आहे का)?" }
+    ]
+  },
+  {
+    "id": "ladki-bahin",
+    "name": "Mukhyamantri Majhi Ladki Bahin Yojana",
+    "name_hi": "मुख्यमंत्री माझी लाडकी बहीण योजना (महाराष्ट्र)",
+    "name_mr": "मुख्यमंत्री माझी लाडकी बहीण योजना",
+    "department": "Women and Child Development Department, Government of Maharashtra",
+    "level": "state",
+    "state": "Maharashtra",
+    "categories": ["women_and_children", "financial_assistance"],
+    "benefit_type": "direct_financial_assistance",
+    "benefit_amount": "₹1,500 per month via Direct Benefit Transfer (DBT)",
+    "benefit_summary": "Monthly financial assistance of ₹1,500 transferred directly to Aadhaar-linked bank accounts of eligible women residents of Maharashtra aged 21 to 65.",
+    "benefit_summary_hi": "महाराष्ट्र की 21 से 65 वर्ष की पात्र महिलाओं को ₹1,500 प्रति माह सीधे आधार-लिंक्ड बैंक खाते में दिए जाते हैं।",
+    "benefit_summary_mr": "महाराष्ट्रातील २१ ते ६५ वयोगटातील पात्र महिलांच्या आधार-संलग्न बँक खात्यात दरमहा ₹1,500 थेट जमा केले जातात.",
+    "description": "Maharashtra state welfare scheme supporting economic independence, health, and nutrition of eligible women from families with annual income up to ₹2.5 lakh.",
+    "description_hi": "महाराष्ट्र की महिलाओं के आर्थिक सशक्तिकरण, स्वास्थ्य और पोषण के लिए राज्य सरकार की ₹1,500/माह सहायता योजना।",
+    "description_mr": "महाराष्ट्रातील महिलांच्या आर्थिक स्वातंत्र्य, आरोग्य व पोषणासाठी राज्य शासनाची दरमहा ₹1,500 आर्थिक मदत योजना.",
+    "application_availability": "Managed on ladakibahin.maharashtra.gov.in and via Anganwadi / Setu Suvidha Kendra (verify active enrollment window on portal)",
+    "eligibility_rules": [
+      "Must be a woman permanently residing (domiciled) in Maharashtra.",
+      "Age must be between 21 and 65 years (married, widowed, divorced, deserted, destitute, and up to one unmarried woman in a family).",
+      "Annual combined family income must not exceed ₹2,50,000 (or family holds a Yellow/Orange Ration Card).",
+      "Applicant must have her own Aadhaar-seeded DBT bank account."
+    ],
+    "exclusions": [
+      "Annual family income exceeding ₹2,50,000.",
+      "Any family member is an income-tax payer.",
+      "Any family member is a regular/permanent employee of Central/State government or PSU, or receives a government pension.",
+      "Family owns a four-wheeler registered in a family member's name (excluding tractors).",
+      "Applicant is already receiving ₹1,500/month or more under another government financial scheme."
+    ],
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "name": "Aadhaar Card",
+        "requirement": "required",
+        "why": "Identity verification and DBT bank seeding check.",
+        "where_to_get": "UIDAI Aadhaar Seva Kendra"
+      },
+      {
+        "id": "domicile",
+        "name": "Maharashtra Domicile Certificate (or 15-year-old Ration Card / Voter ID / Birth Certificate / School Leaving Certificate)",
+        "requirement": "required",
+        "why": "Confirms permanent residence in Maharashtra.",
+        "where_to_get": "Setu Kendra / Aaple Sarkar portal"
+      },
+      {
+        "id": "income_or_ration",
+        "name": "Income Certificate (≤ ₹2.5 lakh) OR Yellow / Orange Ration Card",
+        "requirement": "required",
+        "why": "Verifies family income meets the ₹2,50,000 threshold.",
+        "where_to_get": "Tahsildar / Setu Kendra (not needed if holding Yellow/Orange Ration Card)"
+      },
+      {
+        "id": "bank_dbt",
+        "name": "Own Bank Account Passbook (Aadhaar-seeded for DBT)",
+        "requirement": "required",
+        "why": "Monthly ₹1,500 DBT is credited only to the applicant's own Aadhaar-seeded account.",
+        "where_to_get": "Bank branch / Post Office"
+      },
+      {
+        "id": "hamipatra",
+        "name": "Signed Hamipatra (Self-Declaration) & Passport Photo",
+        "requirement": "required",
+        "why": "Applicant certifies compliance with scheme exclusions.",
+        "where_to_get": "Downloadable on ladakibahin.maharashtra.gov.in or Anganwadi Sevika"
+      }
+    ],
+    "application_steps": [
+      "Verify your Aadhaar is linked with your own bank account (NPCI DBT active).",
+      "Prepare Aadhaar, Maharashtra domicile / 15-year residence proof, Yellow/Orange Ration Card (or Income Certificate ≤ ₹2.5 lakh), and signed Hamipatra.",
+      "Apply through ladakibahin.maharashtra.gov.in, Nari Shakti Doot app, or nearest Anganwadi / Setu Suvidha Kendra.",
+      "Check application approval status and DBT credit online using your registered mobile number."
+    ],
+    "official_url": "https://ladakibahin.maharashtra.gov.in/",
+    "source_url": "https://gr.maharashtra.gov.in/Site/Upload/Government%20Resolutions/English/202406281814018230.pdf",
+    "source_title": "Maharashtra Government Resolution (GR No. 202406281814018230), Women & Child Development Dept.",
+    "source_excerpt": "Eligible women residents of Maharashtra aged 21–65 with annual family income up to ₹2.50 lakh receive ₹1,500/month via DBT, excluding income-tax paying families, regular govt employees, and non-tractor four-wheeler owners.",
+    "page_ref": "Pages 1–4",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["women", "woman", "mahila", "ladki", "bahin", "maharashtra", "1500", "महिला", "बहन", "लाडकी", "बहीण"],
+    "eligibility_questions": [
+      { "key": "state", "type": "select", "options": ["Maharashtra", "Other State"], "en": "Which state do you permanently reside in?", "hi": "आप किस राज्य की स्थायी निवासी हैं?", "mr": "तुम्ही कोणत्या राज्याच्या कायमस्वरूपी रहिवासी आहात?" },
+      { "key": "gender", "type": "select", "options": ["Female", "Male", "Other"], "en": "What is the applicant's gender?", "hi": "आवेदक का लिंग क्या है?", "mr": "अर्जदाराचे लिंग कोणते आहे?" },
+      { "key": "age", "type": "number", "en": "What is the applicant's age (in years)?", "hi": "आवेदक की उम्र (वर्षों में) कितनी है?", "mr": "अर्जदाराचे वय (वर्षांमध्ये) किती आहे?" },
+      { "key": "income_inr", "type": "number", "en": "What is your annual family income in Rupees (₹)?", "hi": "आपके परिवार की कुल सालाना आय (रुपये में) कितनी है?", "mr": "तुमच्या कुटुंबाचे वार्षिक उत्पन्न (रुपयांमध्ये) किती आहे?" },
+      { "key": "tax_payer", "type": "boolean", "en": "Is anyone in your family an income-tax payer?", "hi": "क्या परिवार में कोई इनकम टैक्स भरता है?", "mr": "कुटुंबातील कोणी आयकरदाता आहे का?" },
+      { "key": "owns_four_wheeler", "type": "boolean", "en": "Does your family own a four-wheeler vehicle (other than a tractor)?", "hi": "क्या परिवार के पास ट्रैक्टर के अलावा कोई चार पहिया वाहन है?", "mr": "कुटुंबाकडे ट्रॅक्टर व्यतिरिक्त चारचाकी वाहन आहे का?" }
+    ]
+  },
+  {
+    "id": "namo-shetkari",
+    "name": "Namo Shetkari Mahasanman Nidhi Yojana",
+    "name_hi": "नमो शेतकरी महासम्मान निधि योजना (महाराष्ट्र)",
+    "name_mr": "नमो शेतकरी महासन्मान निधी योजना",
+    "department": "Department of Agriculture, Government of Maharashtra",
+    "level": "state",
+    "state": "Maharashtra",
+    "categories": ["agriculture", "financial_assistance"],
+    "benefit_type": "direct_financial_assistance",
+    "benefit_amount": "₹6,000 per year (three ₹2,000 installments, on top of PM-KISAN)",
+    "benefit_summary": "Maharashtra state top-up of ₹6,000/year paid to active Maharashtra PM-KISAN farmers, bringing combined annual support to ₹12,000.",
+    "benefit_summary_hi": "महाराष्ट्र के सक्रिय PM-KISAN किसानों को राज्य सरकार की ओर से ₹6,000/वर्ष अतिरिक्त (कुल ₹12,000/वर्ष) सहायता।",
+    "benefit_summary_mr": "महाराष्ट्रातील पात्र PM-KISAN शेतकऱ्यांना राज्य सरकारकडून वर्षाला अतिरिक्त ₹6,000 (एकूण ₹12,000/वर्ष) आर्थिक मदत.",
+    "description": "State-funded agricultural income support automatically mapped to eligible Maharashtra farmers registered under PM-KISAN.",
+    "description_hi": "महाराष्ट्र के PM-KISAN लाभार्थी किसानों को अतिरिक्त ₹6,000 सालाना देने वाली राज्य योजना। अलग आवेदन की जरूरत नहीं।",
+    "description_mr": "PM-KISAN मधील महाराष्ट्रातील पात्र शेतकऱ्यांना अतिरिक्त ₹6,000 वार्षिक देणारी योजना. स्वतंत्र अर्जाची गरज नाही.",
+    "application_availability": "Automatic mapping from PM-KISAN database; track status on nsmny.mahait.org",
+    "eligibility_rules": [
+      "Must be a permanent resident of Maharashtra owning cultivable agricultural land in state records.",
+      "Must be an approved, active beneficiary of Central PM-KISAN with completed e-KYC and Aadhaar-seeded bank account.",
+      "All PM-KISAN exclusion criteria apply identically."
+    ],
+    "exclusions": [
+      "Farmers not enrolled or disqualified under PM-KISAN.",
+      "Income-tax payers, regular government officers (excluding Group D), and institutional landholders."
+    ],
+    "required_documents": [
+      {
+        "id": "pmkisan_reg",
+        "name": "Active PM-KISAN Registration & Completed e-KYC",
+        "requirement": "required",
+        "why": "State beneficiary list is automatically pulled from active PM-KISAN records.",
+        "where_to_get": "pmkisan.gov.in or Taluka Agriculture Office"
+      },
+      {
+        "id": "land_record",
+        "name": "Maharashtra 7/12 and 8-A Land Extract",
+        "requirement": "required",
+        "why": "Verifies cultivable agricultural land in Maharashtra.",
+        "where_to_get": "Mahabhulekh (bhulekh.mahabhumi.gov.in) or Talathi office"
+      },
+      {
+        "id": "bank_dbt",
+        "name": "Aadhaar-seeded Bank Account (NPCI DBT enabled)",
+        "requirement": "required",
+        "why": "Used for direct credit of ₹2,000 installments.",
+        "where_to_get": "Your bank branch"
+      }
+    ],
+    "application_steps": [
+      "No separate Namo Shetkari form is required if you are already receiving PM-KISAN in Maharashtra.",
+      "If not yet registered, first enroll in PM-KISAN on pmkisan.gov.in with your Maharashtra 7/12 extract.",
+      "Ensure PM-KISAN e-KYC, land seeding, and bank Aadhaar seeding all show 'YES'.",
+      "Check your Namo Shetkari installment status on nsmny.mahait.org."
+    ],
+    "official_url": "https://nsmny.mahait.org/",
+    "source_url": "https://nsmny.mahait.org/",
+    "source_title": "Namo Shetkari Mahasanman Nidhi Official Portal (Dept. of Agriculture, Maharashtra)",
+    "source_excerpt": "Maharashtra state agricultural support scheme providing ₹6,000 per year in three installments of ₹2,000 to active PM-KISAN beneficiaries in Maharashtra via Aadhaar-seeded DBT.",
+    "page_ref": "Portal Guidelines & FAQ",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["namo", "shetkari", "farmer", "maharashtra", "6000", "12000", "नमो", "शेतकरी", "किसान"],
+    "eligibility_questions": [
+      { "key": "state", "type": "select", "options": ["Maharashtra", "Other State"], "en": "Is your agricultural land located in Maharashtra?", "hi": "क्या आपकी खेती की जमीन महाराष्ट्र राज्य में है?", "mr": "तुमची शेतजमीन महाराष्ट्र राज्यात आहे का?" },
+      { "key": "pm_kisan_active", "type": "boolean", "en": "Are you already an active beneficiary of PM-KISAN (or eligible to enroll)?", "hi": "क्या आप पहले से PM-KISAN के सक्रिय लाभार्थी हैं?", "mr": "तुम्ही सध्या PM-KISAN योजनेचे सक्रिय लाभार्थी आहात का?" },
+      { "key": "owns_land", "type": "boolean", "en": "Is cultivable land recorded in your family's 7/12 extract?", "hi": "क्या आपके परिवार के 7/12 रिकॉर्ड में खेती की जमीन दर्ज है?", "mr": "तुमच्या कुटुंबाच्या ७/१२ उताऱ्यावर शेतजमीन नोंदलेली आहे का?" },
+      { "key": "tax_payer", "type": "boolean", "en": "Did anyone in your immediate family pay income tax last year?", "hi": "क्या परिवार में किसी ने पिछले वर्ष इनकम टैक्स भरा है?", "mr": "कुटुंबातील कोणी मागील वर्षी आयकर भरला आहे का?" }
+    ]
+  },
+  {
+    "id": "mjpjay",
+    "name": "Mahatma Jyotirao Phule Jan Arogya Yojana (MJPJAY)",
+    "name_hi": "महात्मा ज्योतिराव फुले जन आरोग्य योजना (महाराष्ट्र)",
+    "name_mr": "महात्मा ज्योतिराव फुले जन आरोग्य योजना",
+    "department": "Public Health Department, Government of Maharashtra (State Health Assurance Society)",
+    "level": "state",
+    "state": "Maharashtra",
+    "categories": ["healthcare", "social_security"],
+    "benefit_type": "insurance_coverage",
+    "benefit_amount": "Up to ₹5,00,000 per family per year (cashless medical cover — not cash payout)",
+    "benefit_summary": "Integrated Maharashtra health assurance providing up to ₹5 lakh/year cashless hospitalisation cover across 1,350+ procedures at empanelled hospitals.",
+    "benefit_summary_hi": "महाराष्ट्र के निवासियों के लिए सूचीबद्ध अस्पतालों में 1,350+ उपचारों पर प्रति परिवार ₹5 लाख/वर्ष तक कैशलेस स्वास्थ्य कवच।",
+    "benefit_summary_mr": "महाराष्ट्रातील रहिवाशांसाठी नोंदणीकृत रुग्णालयांमध्ये १,३५०+ उपचारांवर प्रति कुटुंब वर्षाला ₹5 लाखांपर्यंत कॅशलेस आरोग्य कवच.",
+    "description": "Zero-premium state health coverage scheme integrated with AB PM-JAY covering surgeries, critical illness treatments, and follow-up packages.",
+    "description_hi": "महाराष्ट्र राज्य की निःशुल्क स्वास्थ्य बीमा योजना, जिसमें पहले दिन से पुरानी बीमारियों सहित कैशलेस इलाज मिलता है।",
+    "description_mr": "महाराष्ट्र शासनाची मोफत आरोग्य विमा योजना, ज्यात पहिल्या दिवसापासून कॅशलेस उपचार मिळतात.",
+    "application_availability": "Available directly at empanelled hospitals through Arogyamitra helpdesks; helpline 155388",
+    "eligibility_rules": [
+      "Permanent resident of Maharashtra holding Yellow, Orange, or White Ration Card (or Maharashtra domicile proof under expanded coverage).",
+      "Zero premium required; pre-existing diseases covered from day one."
+    ],
+    "exclusions": [
+      "Routine OPD consultations not requiring hospitalisation.",
+      "Treatment at non-empanelled hospitals."
+    ],
+    "required_documents": [
+      {
+        "id": "ration_card",
+        "name": "Maharashtra Ration Card (Yellow, Orange, or White)",
+        "requirement": "required",
+        "why": "Identifies family members eligible under the state health assurance scheme.",
+        "where_to_get": "Tehsil Food & Civil Supplies office"
+      },
+      {
+        "id": "aadhaar",
+        "name": "Aadhaar Card / Valid Photo ID",
+        "requirement": "required",
+        "why": "Patient identity verification at hospital Arogyamitra desk.",
+        "where_to_get": "UIDAI Aadhaar Seva Kendra"
+      },
+      {
+        "id": "domicile",
+        "name": "Maharashtra Domicile Certificate (if Ration Card unavailable)",
+        "requirement": "conditional",
+        "why": "Confirms Maharashtra residency when Ration Card is not on hand.",
+        "where_to_get": "Setu Kendra / Aaple Sarkar"
+      }
+    ],
+    "application_steps": [
+      "Check nearby empanelled hospitals on jeevandayee.gov.in or call toll-free 155388 / 1800-233-2200.",
+      "Visit the Arogyamitra helpdesk inside the empanelled hospital with your Ration Card and Aadhaar.",
+      "Complete biometric/ID verification; Arogyamitra submits cashless pre-authorization to the insurer/trust.",
+      "Receive covered treatment and follow-up medicines cashlessly."
+    ],
+    "official_url": "https://www.jeevandayee.gov.in/",
+    "source_url": "https://www.jeevandayee.gov.in/",
+    "source_title": "State Health Assurance Society — MJPJAY Official Portal (jeevandayee.gov.in)",
+    "source_excerpt": "Integrated MJPJAY & AB PM-JAY provides cashless medical coverage up to ₹5 lakh per family per year across over 1,356 medical and surgical procedures at empanelled hospitals in Maharashtra.",
+    "page_ref": "Scheme Guidelines & Beneficiary Coverage",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["mjpjay", "jeevandayee", "health", "hospital", "maharashtra", "आरोग्य", "रुग्णालय", "इलाज"],
+    "eligibility_questions": [
+      { "key": "state", "type": "select", "options": ["Maharashtra", "Other State"], "en": "Are you a resident of Maharashtra?", "hi": "क्या आप महाराष्ट्र के निवासी हैं?", "mr": "तुम्ही महाराष्ट्राचे रहिवासी आहात का?" },
+      { "key": "has_ration_card", "type": "boolean", "en": "Do you have a valid Maharashtra Ration Card (Yellow, Orange, or White) or Domicile proof?", "hi": "क्या आपके पास महाराष्ट्र का राशन कार्ड (पीला, नारंगी या सफेद) या निवास प्रमाण पत्र है?", "mr": "तुमच्याकडे महाराष्ट्राचे वैध रेशन कार्ड (पिवळे, केशरी किंवा पांढरे) किंवा रहिवासी दाखला आहे का?" }
+    ]
+  },
+  {
+    "id": "mahadbt-shahu",
+    "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojana (MahaDBT)",
+    "name_hi": "राजर्षि छत्रपति शाहू महाराज शिक्षण शुल्क शिष्यवृत्ति योजना (MahaDBT)",
+    "name_mr": "राजर्षी छत्रपती शाहू महाराज शिक्षण शुल्क शिष्यवृत्ती योजना (MahaDBT)",
+    "department": "Directorate of Higher / Technical Education, Government of Maharashtra",
+    "level": "state",
+    "state": "Maharashtra",
+    "categories": ["education", "financial_assistance"],
+    "benefit_type": "scholarship",
+    "benefit_amount": "50% (male) / 100% (female) tuition & exam fee reimbursement",
+    "benefit_summary": "Tuition and exam fee reimbursement on MahaDBT for Maharashtra-domiciled CAP-admitted students from families with annual income up to ₹8 lakh.",
+    "benefit_summary_hi": "महाराष्ट्र के CAP प्रवेशित विद्यार्थियों (सालाना आय ₹8 लाख तक) को 50% (छात्र) / 100% (छात्रा) ट्यूशन व परीक्षा शुल्क प्रतिपूर्ति।",
+    "benefit_summary_mr": "महाराष्ट्रातील CAP द्वारे प्रवेशित विद्यार्थ्यांना (वार्षिक उत्पन्न ₹8 लाखांपर्यंत) ५०% (मुले) / १००% (मुली) शिक्षण व परीक्षा शुल्क प्रतिपूर्ती.",
+    "description": "Flagship Maharashtra EBC/EWS student scholarship reimbursing tuition and examination fees for professional and higher-education courses.",
+    "description_hi": "इंजीनियरिंग, मेडिकल, डिप्लोमा व उच्च शिक्षा के विद्यार्थियों के लिए महाराष्ट्र सरकार की प्रमुख शुल्क प्रतिपूर्ति छात्रवृत्ति।",
+    "description_mr": "व्यावसायिक व उच्च शिक्षणासाठी महाराष्ट्रातील विद्यार्थ्यांना शिक्षण शुल्क प्रतिपूर्ती देणारी प्रमुख महाडीबीटी शिष्यवृत्ती.",
+    "application_availability": "Annual academic-year cycle on mahadbt.maharashtra.gov.in",
+    "eligibility_rules": [
+      "Must be an Indian citizen domiciled in Maharashtra.",
+      "Annual family income must not exceed ₹8,00,000.",
+      "Must be admitted through Centralized Admission Process (CAP) in a recognized professional/higher education course.",
+      "Benefit limited to maximum two children per family; minimum 50% prior-semester attendance for renewal."
+    ],
+    "exclusions": [
+      "Students admitted via Management/Institutional quota (non-CAP).",
+      "Students already receiving another Central or State scholarship/stipend.",
+      "Unexplained academic gap of 2 or more years during the course."
+    ],
+    "required_documents": [
+      {
+        "id": "domicile",
+        "name": "Maharashtra Domicile Certificate",
+        "requirement": "required",
+        "why": "Confirms student residency eligibility in Maharashtra.",
+        "where_to_get": "Setu Kendra / Aaple Sarkar portal"
+      },
+      {
+        "id": "income_cert",
+        "name": "Family Income Certificate (≤ ₹8 lakh, issued by Tahsildar)",
+        "requirement": "required",
+        "why": "Confirms annual family income is within ₹8,00,000.",
+        "where_to_get": "Tahsildar office / Setu Kendra"
+      },
+      {
+        "id": "cap_letter",
+        "name": "CAP Allotment Letter & College Admission/Fee Receipt",
+        "requirement": "required",
+        "why": "Proves admission via Centralized Admission Process.",
+        "where_to_get": "CET Cell portal & college admission office"
+      },
+      {
+        "id": "marksheets",
+        "name": "Previous Year Marksheets (10th / 12th / Last Semester)",
+        "requirement": "required",
+        "why": "Verifies academic progression and renewal attendance.",
+        "where_to_get": "Board / University / College"
+      },
+      {
+        "id": "undertaking",
+        "name": "Family Two-Children Undertaking & Aadhaar-seeded Bank Account",
+        "requirement": "required",
+        "why": "Verifies maximum two-child cap and enables DBT reimbursement.",
+        "where_to_get": "Self-declaration template on MahaDBT + bank branch"
+      }
+    ],
+    "application_steps": [
+      "Create or log in to your Aadhaar-authenticated profile on mahadbt.maharashtra.gov.in.",
+      "Link your bank account with Aadhaar NPCI DBT before applying.",
+      "Upload Domicile, Tahsildar Income Certificate (≤ ₹8 lakh), CAP allotment letter, and marksheets.",
+      "Submit the scheme application before the academic-year deadline and complete biometric/college verification."
+    ],
+    "official_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_url": "https://mahadbt.maharashtra.gov.in/",
+    "source_title": "MahaDBT Official Portal — Directorate of Higher & Technical Education, Maharashtra",
+    "source_excerpt": "Maharashtra-domiciled students admitted via CAP with annual family income up to ₹8 lakh receive 50% (male) / 100% (female) tuition and examination fee reimbursement, up to two children per family.",
+    "page_ref": "MahaDBT Scheme Rules (DTE / DHE)",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["student", "scholarship", "education", "college", "fees", "mahadbt", "shahu", "ebc", "छात्रवृत्ति", "शिक्षा", "शिष्यवृत्ती", "शिक्षण"],
+    "eligibility_questions": [
+      { "key": "state", "type": "select", "options": ["Maharashtra", "Other State"], "en": "Do you hold a Maharashtra Domicile Certificate?", "hi": "क्या आपके पास महाराष्ट्र का निवास (डोमिसाइल) प्रमाण पत्र है?", "mr": "तुमच्याकडे महाराष्ट्राचा रहिवासी (Domicile) दाखला आहे का?" },
+      { "key": "is_student", "type": "boolean", "en": "Are you currently enrolled in a college / technical / diploma course?", "hi": "क्या आप अभी कॉलेज, तकनीकी या डिप्लोमा कोर्स में पढ़ रहे हैं?", "mr": "तुम्ही सध्या महाविद्यालयीन, तांत्रिक किंवा डिप्लोमा अभ्यासक्रमात शिकत आहात का?" },
+      { "key": "cap_admission", "type": "boolean", "en": "Was your admission done through CAP (Centralized Admission Process)?", "hi": "क्या आपका प्रवेश CAP (केंद्रीकृत प्रवेश प्रक्रिया) से हुआ है?", "mr": "तुमचा प्रवेश CAP (केंद्रीकृत प्रवेश प्रक्रिया) द्वारे झाला आहे का?" },
+      { "key": "income_inr", "type": "number", "en": "What is your annual family income in Rupees (₹)?", "hi": "आपके परिवार की सालाना आय (रुपये में) कितनी है?", "mr": "तुमच्या कुटुंबाचे वार्षिक उत्पन्न (रुपयांमध्ये) किती आहे?" }
+    ]
+  },
+  {
+    "id": "pm-vishwakarma",
+    "name": "PM Vishwakarma Scheme",
+    "name_hi": "पीएम विश्वकर्मा योजना",
+    "name_mr": "पीएम विश्वकर्मा योजना",
+    "department": "Ministry of Micro, Small & Medium Enterprises (MSME), Government of India",
+    "level": "central",
+    "state": "All India",
+    "categories": ["small_businesses", "employment", "financial_assistance"],
+    "benefit_type": "loan",
+    "benefit_amount": "₹15,000 toolkit e-voucher + ₹500/day training stipend + collateral-free LOAN up to ₹3 lakh at 5% p.a.",
+    "benefit_summary": "Support for traditional artisans in 18 trades: PM Vishwakarma ID, skill training (₹500/day stipend), ₹15,000 toolkit grant, and collateral-free enterprise LOAN (₹1L + ₹2L) at 5% interest.",
+    "benefit_summary_hi": "18 पारंपरिक कारीगरों को प्रशिक्षण (₹500/दिन वजीफा), ₹15,000 टूलकिट अनुदान, और 5% ब्याज पर ₹3 लाख तक बिना गारंटी ऋण (लोन)।",
+    "benefit_summary_mr": "१८ पारंपरिक कारागिरांसाठी प्रशिक्षण (₹500/दिवस भत्ता), ₹15,000 टूलकिट अनुदान, आणि ५% व्याजदराने ₹3 लाखांपर्यंत विनातारण कर्ज.",
+    "description": "End-to-end recognition, skill upgradation, toolkit grant, and concessional collateral-free enterprise credit for traditional artisans and craftspeople.",
+    "description_hi": "बढ़ई, लोहार, कुम्हार, दर्जी, नाई, राजमिस्त्री जैसे 18 पारंपरिक कारीगरों के लिए पहचान, प्रशिक्षण व सस्ते व्यवसाय ऋण की योजना।",
+    "description_mr": "सुतार, लोहार, कुंभार, शिंपी, न्हावी, गवंडी यांसारख्या १८ पारंपरिक कारागिरांसाठी प्रशिक्षण, टूलकिट व सवलतीच्या कर्जाची योजना.",
+    "application_availability": "Open year-round via CSC biometric registration on pmvishwakarma.gov.in",
+    "eligibility_rules": [
+      "Artisan or craftsperson working with hands and tools in one of 18 notified traditional trades on a self-employed basis.",
+      "Minimum age 18 years at registration.",
+      "Only one member per family (husband, wife, unmarried children) is eligible.",
+      "Must not have availed similar credit-based self-employment loans (PMEGP/MUDRA/PM SVANidhi) in the last 5 years (unless MUDRA/SVANidhi was fully repaid)."
+    ],
+    "exclusions": [
+      "Persons in government service and their family members.",
+      "Trades outside the 18 notified traditional crafts."
+    ],
+    "required_documents": [
+      {
+        "id": "aadhaar",
+        "name": "Aadhaar Card & Active Mobile Number",
+        "requirement": "required",
+        "why": "Mandatory for biometric registration at CSC.",
+        "where_to_get": "UIDAI Aadhaar Seva Kendra"
+      },
+      {
+        "id": "ration_card",
+        "name": "Ration Card (or Aadhaar of all family members)",
+        "requirement": "required",
+        "why": "Enforces the one-beneficiary-per-family rule.",
+        "where_to_get": "Tehsil Food & Civil Supplies office"
+      },
+      {
+        "id": "bank_passbook",
+        "name": "Bank Account Details",
+        "requirement": "required",
+        "why": "Required for training stipend DBT and enterprise loan disbursement.",
+        "where_to_get": "Your bank branch"
+      }
+    ],
+    "application_steps": [
+      "Visit your nearest Common Service Centre (CSC) with Aadhaar, Ration Card, and bank passbook.",
+      "Complete biometric registration on pmvishwakarma.gov.in selecting your notified traditional trade.",
+      "Wait for 3-tier verification (Gram Panchayat/ULB, District Committee, Screening Committee).",
+      "Complete 5–7 days basic training to receive PM Vishwakarma ID, ₹500/day stipend, ₹15,000 toolkit e-voucher, and apply for the 5% collateral-free loan if needed."
+    ],
+    "official_url": "https://pmvishwakarma.gov.in/",
+    "source_url": "https://www.myscheme.gov.in/schemes/pmv",
+    "source_title": "PM Vishwakarma Guidelines (Ministry of MSME / myScheme)",
+    "source_excerpt": "Self-employed artisans aged 18+ in 18 traditional trades receive recognition, ₹500/day training stipend, ₹15,000 toolkit e-voucher, and collateral-free enterprise loans up to ₹1 lakh (1st tranche) and ₹2 lakh (2nd tranche) at 5% concessional interest.",
+    "page_ref": "MSME Scheme Guidelines",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["artisan", "vishwakarma", "carpenter", "tailor", "mason", "potter", "barber", "business", "loan", "कारीगर", "व्यवसाय", "कर्ज"],
+    "eligibility_questions": [
+      { "key": "age", "type": "number", "en": "What is your age (in years)?", "hi": "आपकी उम्र (वर्षों में) कितनी है?", "mr": "तुमचे वय (वर्षांमध्ये) किती आहे?" },
+      { "key": "traditional_artisan", "type": "boolean", "en": "Are you self-employed working with hands/tools in one of the 18 traditional trades (e.g., carpenter, tailor, mason, potter, barber, blacksmith, cobbler)?", "hi": "क्या आप 18 पारंपरिक कारीगर व्यवसायों (जैसे बढ़ई, दर्जी, राजमिस्त्री, कुम्हार, नाई, लोहार) में स्वरोजगार करते हैं?", "mr": "तुम्ही १८ पारंपरिक कारागीर व्यवसायांपैकी (जसे सुतार, शिंपी, गवंडी, कुंभार, न्हावी, लोहार) एकात स्वयंरोजगार करता का?" },
+      { "key": "govt_employee", "type": "boolean", "en": "Is anyone in your immediate family in government service?", "hi": "क्या आपके परिवार में कोई सरकारी नौकरी में है?", "mr": "तुमच्या कुटुंबात कोणी सरकारी नोकरीत आहे का?" }
+    ]
+  },
+  {
+    "id": "pm-surya-ghar",
+    "name": "PM Surya Ghar: Muft Bijli Yojana",
+    "name_hi": "पीएम सूर्य घर: मुफ्त बिजली योजना",
+    "name_mr": "पीएम सूर्य घर: मोफत वीज योजना",
+    "department": "Ministry of New and Renewable Energy (MNRE), Government of India",
+    "level": "central",
+    "state": "All India",
+    "categories": ["housing", "financial_assistance"],
+    "benefit_type": "subsidy",
+    "benefit_amount": "Subsidy: ₹30,000 (1 kW), ₹60,000 (2 kW), up to ₹78,000 cap (3 kW+)",
+    "benefit_summary": "Capital SUBSIDY on residential rooftop solar installation (up to ₹78,000 for 3 kW+ systems), helping households cut electricity bills.",
+    "benefit_summary_hi": "घरेलू रूफटॉप सोलर लगवाने पर ₹30,000 (1 kW) से ₹78,000 (3 kW+) तक की सरकारी सब्सिडी (सीधे बैंक खाते में)।",
+    "benefit_summary_mr": "घरगुती रूफटॉप सोलर बसवण्यासाठी ₹30,000 (1 kW) ते कमाल ₹78,000 (3 kW+) पर्यंत केंद्र सरकारचे अनुदान (सबसिडी).",
+    "description": "National residential rooftop solar subsidy scheme enabling households with suitable roof space and domestic electricity connections to generate solar power.",
+    "description_hi": "घरेलू बिजली बिल कम करने के लिए छत पर सोलर पैनल लगाने पर केंद्र सरकार की सीधी सब्सिडी योजना।",
+    "description_mr": "घरगुती वीज बिल कमी करण्यासाठी छतावर सोलर पॅनल बसवण्याकरिता थेट अनुदान देणारी योजना.",
+    "application_availability": "Open year-round on pmsuryaghar.gov.in",
+    "eligibility_rules": [
+      "Indian citizen residing in a house with suitable shadow-free roof space.",
+      "Must have a valid, active domestic/residential electricity connection in the applicant's name.",
+      "Must not have previously availed any central government rooftop solar subsidy for the same premises.",
+      "Installation must be completed via an empanelled vendor registered on pmsuryaghar.gov.in."
+    ],
+    "exclusions": [
+      "Commercial, industrial, or agricultural electricity connections.",
+      "Installations performed by non-empanelled vendors or without portal feasibility approval."
+    ],
+    "required_documents": [
+      {
+        "id": "electricity_bill",
+        "name": "Recent Domestic Electricity Bill (showing Consumer Number)",
+        "requirement": "required",
+        "why": "Verifies active residential DISCOM connection and sanctioned load.",
+        "where_to_get": "Your DISCOM (e.g., MSEDCL / Mahavitaran) bill or portal"
+      },
+      {
+        "id": "aadhaar",
+        "name": "Aadhaar Card / Identity Proof",
+        "requirement": "required",
+        "why": "Applicant verification on the national portal.",
+        "where_to_get": "UIDAI Aadhaar Seva Kendra"
+      },
+      {
+        "id": "bank_details",
+        "name": "Bank Account Details / Cancelled Cheque",
+        "requirement": "required",
+        "why": "Subsidy is credited directly after commissioning and net-meter inspection.",
+        "where_to_get": "Your bank branch"
+      }
+    ],
+    "application_steps": [
+      "Register on pmsuryaghar.gov.in using your State, Electricity DISCOM, Consumer Number, and mobile number.",
+      "Submit rooftop solar application and await DISCOM technical feasibility approval.",
+      "Install DCR-compliant panels through an MNRE-empanelled vendor listed on the portal.",
+      "Apply for net metering; once commissioned, upload bank details on the portal to receive the subsidy."
+    ],
+    "official_url": "https://pmsuryaghar.gov.in/",
+    "source_url": "https://pmsuryaghar.gov.in/",
+    "source_title": "PM Surya Ghar: Muft Bijli Yojana Official Portal (MNRE)",
+    "source_excerpt": "Central Financial Assistance (subsidy) of ₹30,000 for 1 kW, ₹60,000 for 2 kW, and capped at ₹78,000 for 3 kW or larger residential rooftop solar plants installed via registered empanelled vendors.",
+    "page_ref": "National Portal CFA Schedule",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["solar", "electricity", "bill", "bijli", "rooftop", "surya ghar", "subsidy", "बिजली", "सोलर", "वीज", "बिल"],
+    "eligibility_questions": [
+      { "key": "has_domestic_electricity", "type": "boolean", "en": "Do you have an active domestic (residential) electricity bill/connection in your name?", "hi": "क्या आपके नाम पर घरेलू बिजली कनेक्शन/बिल है?", "mr": "तुमच्या नावावर घरगुती वीज कनेक्शन / वीज बिल आहे का?" },
+      { "key": "owns_roof", "type": "boolean", "en": "Do you own a house with suitable roof space (or have owner's permission) for solar panels?", "hi": "क्या आपके घर की छत पर सोलर पैनल लगाने के लिए पर्याप्त जगह है?", "mr": "तुमच्या घराच्या छतावर सोलर पॅनल बसवण्यासाठी योग्य जागा आहे का?" },
+      { "key": "prior_solar_subsidy", "type": "boolean", "en": "Have you already received a central rooftop solar subsidy for this house before?", "hi": "क्या आपने इस घर के लिए पहले कोई केंद्रीय सोलर सब्सिडी ली है?", "mr": "तुम्ही या घरासाठी यापूर्वी केंद्र सरकारचे सोलर अनुदान घेतले आहे का?" }
+    ]
+  },
+  {
+    "id": "pm-mudra",
+    "name": "Pradhan Mantri MUDRA Yojana (PMMY)",
+    "name_hi": "प्रधानमंत्री मुद्रा योजना (PMMY)",
+    "name_mr": "प्रधानमंत्री मुद्रा योजना (PMMY)",
+    "department": "Department of Financial Services, Ministry of Finance",
+    "level": "central",
+    "state": "All India",
+    "categories": ["small_businesses", "employment"],
+    "benefit_type": "loan",
+    "benefit_amount": "Collateral-free business LOAN: Shishu (≤₹50k), Kishore (₹50k–₹5L), Tarun (₹5L–₹10L), Tarun Plus (₹10L–₹20L)",
+    "benefit_summary": "Collateral-free institutional business LOANS (repayable with bank interest — not a free grant) up to ₹20 lakh for non-corporate, non-farm micro/small enterprises.",
+    "benefit_summary_hi": "छोटे गैर-कृषि व्यवसायों के लिए बिना गारंटी बैंक ऋण (लोन, जिसे ब्याज सहित चुकाना होता है): शिशु (₹50k तक) से तरुण प्लस (₹20 लाख तक)।",
+    "benefit_summary_mr": "लहान बिगर-शेती व्यवसायांसाठी विनातारण बँक कर्ज (व्याजासह परतफेड करायचे कर्ज): शिशु (₹50k पर्यंत) ते तरुण प्लस (₹20 लाखांपर्यंत).",
+    "description": "Credit facilitation scheme providing collateral-free micro-enterprise loans through commercial banks, RRBs, SFBs, MFIs, and NBFCs.",
+    "description_hi": "दुकान, सेवा या लघु उद्योग शुरू करने या बढ़ाने के लिए बैंकों से बिना गारंटी व्यवसाय ऋण दिलाने वाली योजना।",
+    "description_mr": "दुकान, सेवा किंवा लघु व्यवसाय सुरू करण्यासाठी किंवा वाढवण्यासाठी बँकांकडून विनातारण व्यवसाय कर्ज देणारी योजना.",
+    "application_availability": "Open year-round at banks and online via jansamarth.in",
+    "eligibility_rules": [
+      "Indian citizen with a viable non-farm income-generating micro/small business plan (manufacturing, trading, services, or allied agri activities).",
+      "Must not be a defaulter to any bank or financial institution.",
+      "Tarun Plus (₹10L–₹20L) requires having previously availed and successfully repaid a Tarun loan."
+    ],
+    "exclusions": [
+      "Direct crop farming loans (covered under KCC instead).",
+      "Large corporate entities or applicants with active loan defaults."
+    ],
+    "required_documents": [
+      {
+        "id": "kyc",
+        "name": "Identity & Address Proof (Aadhaar, PAN, Voter ID)",
+        "requirement": "required",
+        "why": "Mandatory bank KYC for loan underwriting.",
+        "where_to_get": "UIDAI / Income Tax PAN portal"
+      },
+      {
+        "id": "business_proof",
+        "name": "Business Plan / Udyam Registration / Shop Proof & Quotations",
+        "requirement": "required",
+        "why": "Demonstrates business purpose and capital requirement.",
+        "where_to_get": "udyamregistration.gov.in (free) & supplier quotes"
+      },
+      {
+        "id": "bank_stmt",
+        "name": "Last 6 Months Bank Statement (for existing businesses)",
+        "requirement": "conditional",
+        "why": "Helps bank assess business cash flow for Kishore/Tarun loans.",
+        "where_to_get": "Your bank branch or banking app"
+      }
+    ],
+    "application_steps": [
+      "Check loan category (Shishu / Kishore / Tarun / Tarun Plus) and prepare a short business plan.",
+      "Apply online via jansamarth.in or visit your nearest Public/Private Bank, RRB, or Small Finance Bank.",
+      "Submit KYC, business proof, and machinery/inventory quotations — no collateral is required.",
+      "Review interest rate, EMI schedule, and repayment terms carefully before signing the bank sanction letter."
+    ],
+    "official_url": "https://www.jansamarth.in/",
+    "source_url": "https://www.mudra.org.in/",
+    "source_title": "Pradhan Mantri MUDRA Yojana (mudra.org.in & PIB Release)",
+    "source_excerpt": "Collateral-free institutional loans for non-corporate, non-farm small/micro enterprises across Shishu (up to ₹50,000), Kishore (₹50,000–₹5 lakh), Tarun (₹5 lakh–₹10 lakh), and Tarun Plus (₹10 lakh–₹20 lakh for repaid Tarun borrowers).",
+    "page_ref": "PMMY Product Structure",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["business", "loan", "mudra", "shop", "startup", "msme", "enterprise", "व्यवसाय", "दुकान", "कर्ज", "लोन", "मुद्रा"],
+    "eligibility_questions": [
+      { "key": "small_business", "type": "boolean", "en": "Do you want credit for a non-farm small business, shop, manufacturing, or service activity?", "hi": "क्या आपको छोटे व्यवसाय, दुकान, सेवा या लघु उद्योग के लिए लोन चाहिए?", "mr": "तुम्हाला लहान व्यवसाय, दुकान किंवा सेवेसाठी कर्जाची गरज आहे का?" },
+      { "key": "loan_defaulter", "type": "boolean", "en": "Do you currently have an unpaid default with any bank or lender?", "hi": "क्या किसी बैंक या वित्तीय संस्थान में आपका कोई पुराना डिफॉल्ट (बकाया चूक) है?", "mr": "कोणत्याही बँकेत तुमचे थकीत कर्ज (Default) आहे का?" }
+    ]
+  },
+  {
+    "id": "atal-pension",
+    "name": "Atal Pension Yojana (APY)",
+    "name_hi": "अटल पेंशन योजना (APY)",
+    "name_mr": "अटल पेन्शन योजना (APY)",
+    "department": "Pension Fund Regulatory and Development Authority (PFRDA), Ministry of Finance",
+    "level": "central",
+    "state": "All India",
+    "categories": ["senior_citizens", "social_security"],
+    "benefit_type": "pension",
+    "benefit_amount": "Guaranteed ₹1,000 to ₹5,000/month pension from age 60 (contributory)",
+    "benefit_summary": "Government-guaranteed contributory pension paying ₹1,000, ₹2,000, ₹3,000, ₹4,000, or ₹5,000/month after age 60 for non-taxpayer citizens who join between ages 18 and 40.",
+    "benefit_summary_hi": "18 से 40 वर्ष के गैर-आयकरदाता नागरिकों के लिए 60 वर्ष के बाद ₹1,000 से ₹5,000 प्रति माह गारंटीड पेंशन (नियमित योगदान पर)।",
+    "benefit_summary_mr": "१८ ते ४० वयोगटातील बिगर-आयकरदाता नागरिकांसाठी वयाच्या ६० वर्षांनंतर दरमहा ₹1,000 ते ₹5,000 हमी पेन्शन (नियमित योगदानावर).",
+    "description": "Contributory retirement pension scheme focused on unorganized sector workers, with monthly/quarterly auto-debit contributions from a savings bank account.",
+    "description_hi": "असंगठित क्षेत्र के श्रमिकों के लिए नियमित छोटी बचत पर बुढ़ापे में निश्चित मासिक पेंशन देने वाली योजना।",
+    "description_mr": "असंघटित क्षेत्रातील कामगारांसाठी नियमित बचतीवर वृद्धापकाळात निश्चित मासिक पेन्शन देणारी योजना.",
+    "application_availability": "Open year-round at all bank branches, post offices, and net banking / enps.nsdl.com",
+    "eligibility_rules": [
+      "Indian citizen aged between 18 and 40 years at the time of joining.",
+      "Must hold an active savings bank or post office savings account for auto-debit contributions.",
+      "Must NOT be or have been an income-tax payer (rule effective 1 October 2022)."
+    ],
+    "exclusions": [
+      "Citizens aged above 40 years or below 18 years.",
+      "Any citizen who is or has been an income-tax payer."
+    ],
+    "required_documents": [
+      {
+        "id": "savings_account",
+        "name": "Savings Bank / Post Office Savings Account",
+        "requirement": "required",
+        "why": "Required for auto-debit of periodic APY contributions.",
+        "where_to_get": "Any commercial bank or India Post Office"
+      },
+      {
+        "id": "aadhaar",
+        "name": "Aadhaar Card & Active Mobile Number",
+        "requirement": "required",
+        "why": "KYC verification and SMS contribution/PRAN alerts.",
+        "where_to_get": "UIDAI Aadhaar Seva Kendra"
+      }
+    ],
+    "application_steps": [
+      "Visit your savings bank branch, Post Office, or log in to net banking / enps.nsdl.com.",
+      "Choose your desired monthly pension slab (₹1,000 to ₹5,000) and contribution frequency.",
+      "Provide nominee details and authorize auto-debit from your savings account.",
+      "Maintain sufficient balance on auto-debit dates until age 60 to receive your guaranteed pension."
+    ],
+    "official_url": "https://enps.nsdl.com/",
+    "source_url": "https://www.myscheme.gov.in/schemes/apy",
+    "source_title": "Atal Pension Yojana Guidelines (PFRDA / myScheme)",
+    "source_excerpt": "Citizens aged 18–40 with a savings account who are not income-tax payers can subscribe for guaranteed monthly pensions of ₹1,000–₹5,000 from age 60 based on age-linked contributions.",
+    "page_ref": "PFRDA APY Rules",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["pension", "retirement", "atal", "apy", "old age", "unorganized", "पेंशन", "बुढ़ापा", "पेन्शन"],
+    "eligibility_questions": [
+      { "key": "age", "type": "number", "en": "What is your current age (in years)?", "hi": "आपकी वर्तमान उम्र (वर्षों में) कितनी है?", "mr": "तुमचे सध्याचे वय (वर्षांमध्ये) किती आहे?" },
+      { "key": "tax_payer", "type": "boolean", "en": "Are you or have you ever been an income-tax payer?", "hi": "क्या आप आयकर (इनकम टैक्स) दाता हैं या रहे हैं?", "mr": "तुम्ही आयकरदाता आहात किंवा कधी होतात का?" },
+      { "key": "has_bank_account", "type": "boolean", "en": "Do you have a savings bank or post office account?", "hi": "क्या आपके पास बचत बैंक या पोस्ट ऑफिस खाता है?", "mr": "तुमच्याकडे बचत बँक किंवा पोस्ट ऑफिस खाते आहे का?" }
+    ]
+  },
+  {
+    "id": "shravanbal",
+    "name": "Shravanbal Seva Rajya Nivruttivetan Yojana",
+    "name_hi": "श्रवणबाल सेवा राज्य निवृत्तिवेतन योजना (महाराष्ट्र)",
+    "name_mr": "श्रावणबाळ सेवा राज्य निवृत्तीवेतन योजना",
+    "department": "Social Justice and Special Assistance Department, Government of Maharashtra",
+    "level": "state",
+    "state": "Maharashtra",
+    "categories": ["senior_citizens", "social_security", "financial_assistance"],
+    "benefit_type": "pension",
+    "benefit_amount": "₹1,500 per month state social security pension via DBT",
+    "benefit_summary": "Monthly ₹1,500 pension for destitute senior citizens aged 65+ residing in Maharashtra for 15+ years (BPL or annual family income ≤ ₹21,000).",
+    "benefit_summary_hi": "महाराष्ट्र में 15+ वर्षों से रहने वाले 65+ वर्ष के निराश्रित वरिष्ठ नागरिकों (BPL या आय ≤ ₹21,000) को ₹1,500 प्रति माह पेंशन।",
+    "benefit_summary_mr": "महाराष्ट्रात १५+ वर्षे वास्तव्यास असलेल्या ६५+ निराधार ज्येष्ठ नागरिकांना (BPL किंवा उत्पन्न ≤ ₹21,000) दरमहा ₹1,500 पेन्शन.",
+    "description": "Maharashtra state social security pension supporting elderly destitute citizens aged 65 and above from below-poverty-line or very low-income households.",
+    "description_hi": "महाराष्ट्र के 65 वर्ष या अधिक उम्र के निराश्रित बुजुर्गों के लिए राज्य सरकार की मासिक पेंशन योजना।",
+    "description_mr": "महाराष्ट्रातील ६५ वर्षे व त्यावरील निराधार ज्येष्ठ नागरिकांसाठी राज्य शासनाची मासिक निवृत्तीवेतन योजना.",
+    "application_availability": "Open year-round at Tahsildar / Talathi / Setu Kendra or online via Aaple Sarkar",
+    "eligibility_rules": [
+      "Applicant must be 65 years of age or older.",
+      "Must be a resident/domicile of Maharashtra for at least 15 years.",
+      "Must belong to a BPL family OR have annual family income not exceeding ₹21,000."
+    ],
+    "exclusions": [
+      "Age below 65 years.",
+      "Non-BPL families with annual income exceeding ₹21,000 (verify disability relaxations with Tahsildar)."
+    ],
+    "required_documents": [
+      {
+        "id": "age_proof",
+        "name": "Age Proof (Aadhaar, Voter ID, School Leaving or Age Certificate)",
+        "requirement": "required",
+        "why": "Confirms applicant is 65 years or older.",
+        "where_to_get": "UIDAI / Medical Officer / Tehsil"
+      },
+      {
+        "id": "domicile_15",
+        "name": "15-Year Maharashtra Residence Proof / Domicile Certificate",
+        "requirement": "required",
+        "why": "Confirms minimum 15-year stay in Maharashtra.",
+        "where_to_get": "Setu Kendra / Tahsildar"
+      },
+      {
+        "id": "income_bpl",
+        "name": "BPL Ration Card OR Tahsildar Income Certificate (≤ ₹21,000)",
+        "requirement": "required",
+        "why": "Confirms BPL or low-income threshold.",
+        "where_to_get": "Tahsildar / Talathi office"
+      },
+      {
+        "id": "bank_dbt",
+        "name": "Aadhaar-seeded Bank or Post Office Passbook",
+        "requirement": "required",
+        "why": "Monthly ₹1,500 pension is credited via DBT.",
+        "where_to_get": "Bank branch or Post Office"
+      }
+    ],
+    "application_steps": [
+      "Collect Age Proof (65+), 15-year Maharashtra residence proof, and BPL card or Tahsildar Income Certificate (≤ ₹21,000).",
+      "Obtain the free application form at your local Tahsildar / Talathi / Setu Kendra, or apply on Aaple Sarkar (aaplesarkar.mahaonline.gov.in).",
+      "Submit application with Aadhaar-seeded bank details for Talathi / Tahsildar committee verification.",
+      "Once sanctioned, ₹1,500/month is transferred directly to your bank/post office account."
+    ],
+    "official_url": "https://aaplesarkar.mahaonline.gov.in/",
+    "source_url": "https://www.myscheme.gov.in/schemes/ssrny",
+    "source_title": "Shravanbal Seva Rajya Nivruttivetan Yojana (Social Justice Dept., Maharashtra / myScheme)",
+    "source_excerpt": "Destitute senior citizens aged 65+ residing in Maharashtra for at least 15 years with BPL status or annual family income up to ₹21,000 receive ₹1,500/month pension via DBT.",
+    "page_ref": "Maharashtra Social Justice Guidelines",
+    "last_verified_date": "2026-12-19",
+    "verification_status": "verified",
+    "keywords": ["senior", "elderly", "65", "pension", "shravanbal", "maharashtra", "old age", "बुजुर्ग", "वरिष्ठ", "ज्येष्ठ", "पेन्शन", "श्रावणबाळ"],
+    "eligibility_questions": [
+      { "key": "state", "type": "select", "options": ["Maharashtra", "Other State"], "en": "Have you lived in Maharashtra for at least 15 years?", "hi": "क्या आप कम से कम 15 वर्षों से महाराष्ट्र में रह रहे हैं?", "mr": "तुम्ही किमान १५ वर्षांपासून महाराष्ट्रात राहत आहात का?" },
+      { "key": "age", "type": "number", "en": "What is the applicant's age (in years)?", "hi": "आवेदक की उम्र (वर्षों में) कितनी है?", "mr": "अर्जदाराचे वय (वर्षांमध्ये) किती आहे?" },
+      { "key": "is_bpl", "type": "boolean", "en": "Does the family hold a BPL (Below Poverty Line) card?", "hi": "क्या परिवार के पास बीपीएल (BPL) कार्ड है?", "mr": "कुटुंबाकडे BPL (दारिद्र्यरेषेखालील) कार्ड आहे का?" },
+      { "key": "income_inr", "type": "number", "en": "What is the annual family income in Rupees (₹)?", "hi": "परिवार की कुल सालाना आय (रुपये में) कितनी है?", "mr": "कुटुंबाचे वार्षिक उत्पन्न (रुपयांमध्ये) किती आहे?" }
+    ]
+  }
+]

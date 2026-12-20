@@ -1,0 +1,12 @@
+# Local-only override for running with .env instead of a secrets file:
+#   docker compose -f compose.yaml -f compose.local.yaml up --build
+services:
+  saathilens:
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      GEMINI_API_KEY_FILE: ""
+    secrets: !reset []
+    volumes:
+      - ./backend/data/index:/app/backend/data/index:ro

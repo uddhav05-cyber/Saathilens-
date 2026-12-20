@@ -6,7 +6,8 @@ from typing import Any, Awaitable, Callable
 
 from google.genai import types
 
-from .rag import canonicalize_scheme, get_index
+from .rag import get_index
+from .schemes import evaluate_eligibility, get_scheme, search_schemes
 
 UIEventCallback = Callable[[dict[str, Any]], Awaitable[None]]
 
@@ -14,9 +15,11 @@ TOOL_DECLARATIONS = [
     types.FunctionDeclaration(
         name="search_scheme_docs",
         description=(
-            "Search official Indian government scheme guidelines (PM-KISAN, Ayushman Bharat PM-JAY, "
-            "or Mukhyamantri Majhi Ladki Bahin Yojana). Must be called before making any factual claim "
-            "about scheme rules, eligibility, amounts, deadlines, or documents."
+            "Search verified Indian Central and Maharashtra government scheme guidelines "
+            "(PM-KISAN, Ayushman Bharat PM-JAY, Mukhyamantri Majhi Ladki Bahin Yojana, "
+            "Namo Shetkari, MJPJAY, MahaDBT Shahu Scholarship, PM Vishwakarma, PM Surya Ghar, "
+            "PM MUDRA, Atal Pension Yojana, Shravanbal Pension). Must be called before making any "
+            "factual claim about scheme rules, eligibility, amounts, deadlines, or documents."
         ),
         behavior="BLOCKING",
         parameters_json_schema={
@@ -28,10 +31,7 @@ TOOL_DECLARATIONS = [
                 },
                 "scheme": {
                     "type": "string",
-                    "description": (
-                        "Optional scheme filter: 'PM-KISAN', 'Ayushman Bharat PM-JAY', or "
-                        "'Mukhyamantri Majhi Ladki Bahin Yojana'."
-                    ),
+                    "description": "Optional scheme name or ID filter (e.g., 'PM-KISAN', 'pm-jay', 'ladki-bahin', 'pm-surya-ghar').",
                 },
             },
             "required": ["query"],
@@ -40,8 +40,8 @@ TOOL_DECLARATIONS = [
     types.FunctionDeclaration(
         name="build_checklist",
         description=(
-            "Evaluate user eligibility from their spoken answers and generate a structured "
-            "documents-needed and form-filling checklist for one of the 3 supported schemes."
+            "Deterministically evaluate user eligibility from their spoken answers against official "
+            "guidelines and generate a structured documents-needed and form-filling checklist."
         ),
         behavior="BLOCKING",
         parameters_json_schema={
@@ -49,14 +49,11 @@ TOOL_DECLARATIONS = [
             "properties": {
                 "scheme": {
                     "type": "string",
-                    "description": (
-                        "Scheme name: 'PM-KISAN', 'Ayushman Bharat PM-JAY', or "
-                        "'Mukhyamantri Majhi Ladki Bahin Yojana'."
-                    ),
+                    "description": "Scheme ID or name from the verified SaathiLens catalogue.",
                 },
                 "answers": {
                     "type": "object",
-                    "description": "Key-value pairs of facts provided by the user (e.g., owns_land, income_inr, age, gender, state, has_ration_card, tax_payer, bank_aadhaar_seeded).",
+                    "description": "Key-value pairs of facts provided by the user (e.g., owns_land, income_inr, age, gender, state, has_ration_card, tax_payer, bank_aadhaar_seeded, is_student, cap_admission).",
                     "additionalProperties": True,
                 },
             },
@@ -66,207 +63,109 @@ TOOL_DECLARATIONS = [
 ]
 
 
-def _truthy(val: Any) -> bool | None:
-    if val is None:
-        return None
-    if isinstance(val, bool):
-        return val
-    if isinstance(val, (int, float)):
-        return val != 0
-    s = str(val).strip().lower()
-    if s in {"yes", "true", "1", "haan", "ha", "ho", "y"}:
-        return True
-    if s in {"no", "false", "0", "nahi", "nahin", "n"}:
-        return False
-    return None
-
-
-def _evaluate_pm_kisan(answers: dict[str, Any]) -> dict[str, Any]:
-    reasons: list[str] = []
-    eligible = True
-
-    owns_land = _truthy(
-        answers.get("owns_land")
-        or answers.get("is_landholding_farmer")
-        or answers.get("cultivable_land")
-    )
-    tax_payer = _truthy(answers.get("tax_payer") or answers.get("income_tax_payer"))
-    govt_emp = _truthy(answers.get("govt_employee") or answers.get("institutional_landholder"))
-
-    if owns_land is True:
-        reasons.append("Family holds cultivable land in state land records.")
-    elif owns_land is False:
-        eligible = False
-        reasons.append("PM-KISAN requires cultivable land ownership in the farmer family's name.")
-    else:
-        reasons.append("Verify cultivable land ownership in state land records (7/12 / Khatauni).")
-
-    if tax_payer is True:
-        eligible = False
-        reasons.append("Income-tax payers in the last assessment year are excluded from PM-KISAN.")
-    elif tax_payer is False:
-        reasons.append("Not an income-tax payer (meets exclusion check).")
-
-    if govt_emp is True:
-        eligible = False
-        reasons.append("Serving/retired government employees (except Class IV/Group D) and institutional landholders are excluded.")
-
-    return {
-        "scheme": "PM-KISAN",
-        "eligible": eligible,
-        "reasons": reasons,
-        "documents_needed": [
-            "Aadhaar Card (linked to active mobile number for e-KYC)",
-            "Land ownership document (Khatauni / 7/12 extract / Record of Rights)",
-            "Aadhaar-seeded Bank Account passbook (NPCI DBT enabled)",
-            "Ration Card or Family ID (where requested by state portal)",
-        ],
-        "steps": [
-            "Verify land record seeding and Aadhaar-bank NPCI mapping at your bank or CSC.",
-            "Complete mandatory PM-KISAN e-KYC on pmkisan.gov.in (OTP) or nearest CSC (biometric).",
-            "Register via 'New Farmer Registration' on pmkisan.gov.in or local Agriculture/Patwari office.",
-            "Track installment status under 'Know Your Status' (₹6,000/year in three ₹2,000 installments).",
-        ],
-        "source_url": "https://pmkisan.gov.in/",
-    }
-
-
-def _evaluate_pm_jay(answers: dict[str, Any]) -> dict[str, Any]:
-    reasons: list[str] = []
-    eligible = True
-
-    secc_or_ration = _truthy(
-        answers.get("in_secc_list")
-        or answers.get("has_ration_card")
-        or answers.get("antyodaya_or_bpl")
-        or answers.get("low_income")
-    )
-    age_val = answers.get("age")
-    is_senior_70 = False
-    try:
-        if age_val is not None and float(age_val) >= 70:
-            is_senior_70 = True
-    except (TypeError, ValueError):
-        pass
-
-    if is_senior_70:
-        reasons.append("Citizens aged 70+ are eligible for Ayushman Vay Vandana coverage regardless of income.")
-    elif secc_or_ration is True:
-        reasons.append("Household meets SECC 2011 / Priority or Antyodaya Ration Card criteria.")
-    elif secc_or_ration is False:
-        eligible = False
-        reasons.append("Under 70 applicants must appear in SECC 2011 / state NFSA ration card database.")
-    else:
-        reasons.append("Check family name on beneficiary.nha.gov.in using Ration Card or Aadhaar.")
-
-    return {
-        "scheme": "Ayushman Bharat PM-JAY",
-        "eligible": eligible,
-        "reasons": reasons,
-        "documents_needed": [
-            "Aadhaar Card for identity & e-KYC",
-            "Ration Card / NFSA Family ID (or SECC 2011 family record)",
-            "Active Mobile Number for OTP verification",
-        ],
-        "steps": [
-            "Check eligibility at beneficiary.nha.gov.in or call helpline 14555.",
-            "Complete Aadhaar e-KYC via the Ayushman App or nearest CSC / Ayushman Mitra.",
-            "Download and print your Ayushman Card after verification.",
-            "Show the card at any empanelled hospital for up to ₹5,00,000/year cashless cover.",
-        ],
-        "source_url": "https://nha.gov.in/PM-JAY",
-    }
-
-
-def _evaluate_ladki_bahin(answers: dict[str, Any]) -> dict[str, Any]:
-    reasons: list[str] = []
-    eligible = True
-
-    state = str(answers.get("state", "")).strip().lower()
-    gender = str(answers.get("gender", "")).strip().lower()
-    income_raw = answers.get("income_inr") or answers.get("annual_income")
-    age_raw = answers.get("age")
-    four_wheeler = _truthy(answers.get("owns_four_wheeler"))
-    tax_payer = _truthy(answers.get("tax_payer") or answers.get("income_tax_payer"))
-
-    if state and "maharashtra" not in state and state not in {"mh"}:
-        eligible = False
-        reasons.append("Applicant must be a permanent resident of Maharashtra.")
-    else:
-        reasons.append("Maharashtra residency requirement noted (verify with domicile/15-yr proof).")
-
-    if gender and gender not in {"female", "woman", "f", "mahila", "stri"}:
-        eligible = False
-        reasons.append("Scheme is exclusively for eligible women residents of Maharashtra.")
-
-    if age_raw is not None:
-        try:
-            age_num = float(age_raw)
-            if 21 <= age_num <= 65:
-                reasons.append(f"Age {int(age_num)} is within the 21–65 years limit.")
-            else:
-                eligible = False
-                reasons.append(f"Age {int(age_num)} is outside the eligible 21–65 years bracket.")
-        except (TypeError, ValueError):
-            reasons.append("Verify applicant age is between 21 and 65 years.")
-
-    if income_raw is not None:
-        try:
-            inc = float(str(income_raw).replace(",", "").strip())
-            if inc <= 250000:
-                reasons.append(f"Annual family income ₹{int(inc):,} is within the ₹2,50,000 limit.")
-            else:
-                eligible = False
-                reasons.append(f"Annual family income ₹{int(inc):,} exceeds the ₹2,50,000 limit.")
-        except (TypeError, ValueError):
-            reasons.append("Verify annual family income is ≤ ₹2,50,000 (or Yellow/Orange ration card).")
-
-    if tax_payer is True:
-        eligible = False
-        reasons.append("Family members must not be income-tax payers.")
-    if four_wheeler is True:
-        eligible = False
-        reasons.append("Families owning a non-tractor 4-wheeler are excluded.")
-
-    return {
-        "scheme": "Mukhyamantri Majhi Ladki Bahin Yojana",
-        "eligible": eligible,
-        "reasons": reasons,
-        "documents_needed": [
-            "Aadhaar Card (seeded with bank account for DBT)",
-            "Maharashtra Domicile Certificate (or 15-year-old Ration Card / Voter ID / Birth Certificate)",
-            "Family Income Certificate (≤ ₹2.5 lakh) OR Yellow/Orange Ration Card",
-            "Own Bank Account passbook with Aadhaar DBT enabled",
-            "Signed Hamipatra (self-declaration) and passport-size photograph",
-        ],
-        "steps": [
-            "Ensure Aadhaar is linked to your own bank account (NPCI DBT active).",
-            "Apply on ladakibahin.maharashtra.gov.in, Nari Shakti Doot app, or Setu/Anganwadi Kendra.",
-            "Upload Aadhaar, domicile/15-year proof, income/ration card, and signed Hamipatra.",
-            "Verify approval status online for ₹1,500/month Direct Benefit Transfer.",
-        ],
-        "source_url": "https://ladakibahin.maharashtra.gov.in/",
-    }
-
-
 def evaluate_checklist(scheme_name: str, answers: dict[str, Any] | None = None) -> dict[str, Any]:
     """Deterministically evaluate eligibility and return structured checklist JSON."""
-    raw_scheme = (scheme_name or "").strip()
-    canonical = canonicalize_scheme(raw_scheme) or raw_scheme
-    clean_answers = answers if isinstance(answers, dict) else {}
-
-    if canonical == "PM-KISAN":
-        return _evaluate_pm_kisan(clean_answers)
-    if canonical == "Ayushman Bharat PM-JAY":
-        return _evaluate_pm_jay(clean_answers)
-    if canonical == "Mukhyamantri Majhi Ladki Bahin Yojana":
-        return _evaluate_ladki_bahin(clean_answers)
+    ev = evaluate_eligibility(scheme_name, answers)
+    if not ev.get("found"):
+        return {
+            "supported": False,
+            "handoff": True,
+            "scheme": scheme_name,
+            "reason": f"Scheme '{scheme_name}' is not in SaathiLens's verified scheme catalogue.",
+        }
 
     return {
-        "supported": False,
-        "handoff": True,
-        "scheme": raw_scheme,
-        "reason": f"Scheme '{raw_scheme}' is outside the 3 supported schemes in this prototype.",
+        "scheme_id": ev["scheme_id"],
+        "scheme": ev["scheme_name"],
+        "status": ev["status"],
+        "eligible": ev["status"] in {"potentially_eligible", "official_verification_required"},
+        "reasons": ev["passed"] + ev["failed"] + ev["unknown"],
+        "passed": ev["passed"],
+        "failed": ev["failed"],
+        "unknown": ev["unknown"],
+        "documents_needed": [d["name"] for d in ev["documents_checklist"]],
+        "documents_detailed": ev["documents_checklist"],
+        "steps": ev["application_steps"],
+        "official_url": ev["official_url"],
+        "source": ev["source"],
+    }
+
+
+def grounded_search(query: str, scheme: str | None = None) -> dict[str, Any]:
+    """Search both the PDF embedding index (for deep official PDF passages) and the 11-scheme verified catalogue."""
+    index = get_index()
+    rag_res = {"found": False, "results": [], "best_score": 0.0, "threshold": 0.68}
+    try:
+        rag_res = index.search(query=query, scheme=scheme)
+    except Exception:
+        # Offline / API unavailable fallback to curated verified catalogue
+        pass
+
+    citations: list[dict[str, Any]] = []
+    passages: list[dict[str, Any]] = []
+
+    if rag_res.get("found"):
+        for hit in rag_res["results"][:3]:
+            citations.append(
+                {
+                    "scheme": hit["scheme"],
+                    "source_title": f"{hit['scheme']} Official Guideline PDF",
+                    "source_url": hit["source_url"],
+                    "page": hit["page"],
+                    "score": hit["score"],
+                    "snippet": hit["text"][:280].strip(),
+                    "last_verified_date": "2026-12-19",
+                    "evidence_type": "official_guideline",
+                }
+            )
+            passages.append(hit)
+
+    # Also match against the 11 verified schemes in schemes_catalog.json
+    cat_matches = []
+    if scheme:
+        s = get_scheme(scheme)
+        if s:
+            cat_matches.append(s)
+    if not cat_matches:
+        cat_matches = search_schemes(query=query)[:2]
+
+    seen_schemes = {c["scheme"].lower() for c in citations}
+    for s in cat_matches:
+        if s["name"].lower() not in seen_schemes and not any(s["id"] in sc for sc in seen_schemes):
+            citations.append(
+                {
+                    "scheme_id": s["id"],
+                    "scheme": s["name"],
+                    "source_title": s["source_title"],
+                    "source_url": s["source_url"],
+                    "page": s["page_ref"],
+                    "score": 1.0,
+                    "snippet": s["source_excerpt"],
+                    "last_verified_date": s["last_verified_date"],
+                    "evidence_type": "official_guideline",
+                }
+            )
+            passages.append(
+                {
+                    "scheme": s["name"],
+                    "source_url": s["source_url"],
+                    "page": s["page_ref"],
+                    "text": (
+                        f"{s['name']} ({s['department']}). Benefit: {s['benefit_amount']} "
+                        f"[{s['benefit_type']}]. Eligibility: {'; '.join(s['eligibility_rules'])}. "
+                        f"Exclusions: {'; '.join(s['exclusions'])}. "
+                        f"Documents: {', '.join(d['name'] for d in s['required_documents'])}. "
+                        f"Official portal: {s['official_url']}"
+                    ),
+                }
+            )
+
+    return {
+        "found": len(citations) > 0,
+        "citations": citations[:4],
+        "results": passages[:4],
+        "best_score": rag_res.get("best_score", 0.0),
+        "threshold": rag_res.get("threshold", 0.68),
     }
 
 
@@ -275,37 +174,26 @@ async def execute_tool(
     args: dict[str, Any],
     emit_ui_event: UIEventCallback,
 ) -> dict[str, Any]:
-    """Execute a tool call from Gemini Live or document analysis and push matching UI events."""
+    """Execute a tool call from Gemini Live and push matching UI events to the browser."""
     if name == "search_scheme_docs":
         query = str(args.get("query", "")).strip()
         scheme = args.get("scheme")
         if not query:
             return {"found": False, "error": "Empty query."}
 
-        index = get_index()
-        result = index.search(query=query, scheme=scheme)
+        result = grounded_search(query=query, scheme=scheme)
 
         if result["found"]:
-            citations = [
-                {
-                    "scheme": hit["scheme"],
-                    "source_url": hit["source_url"],
-                    "page": hit["page"],
-                    "score": hit["score"],
-                    "snippet": hit["text"][:260].strip(),
-                }
-                for hit in result["results"][:3]
-            ]
-            await emit_ui_event({"type": "citation", "citations": citations})
+            await emit_ui_event({"type": "citation", "citations": result["citations"]})
             return result
 
         handoff_payload = {
             "type": "handoff",
-            "reason": "I could not find a confident match in the official scheme guidelines.",
+            "reason": "I couldn't confirm this from the available official guidelines.",
             "query": query,
             "best_score": result.get("best_score", 0.0),
             "threshold": result.get("threshold"),
-            "helpline": "Verify with your nearest CSC / Gram Panchayat / official scheme office.",
+            "helpline": "Verify with your nearest Common Service Centre (CSC), Gram Panchayat, or official government office.",
         }
         await emit_ui_event(handoff_payload)
         return {
@@ -313,8 +201,9 @@ async def execute_tool(
             "handoff": True,
             "best_score": result.get("best_score", 0.0),
             "instruction": (
-                "Retrieval found no chunks above similarity threshold. Tell the user clearly "
-                "you are not sure, recommend asking a human helper or official office, and DO NOT guess."
+                "No verified guideline matched. Respond clearly that you couldn't confirm this "
+                "from the available official guidelines, recommend asking a human helper at a CSC "
+                "or official office, and DO NOT guess."
             ),
         }
 
@@ -334,7 +223,7 @@ async def execute_tool(
             return {
                 "supported": False,
                 "handoff": True,
-                "instruction": "Scheme is outside the supported corpus. Say you are not sure and suggest a human helper.",
+                "instruction": "Scheme is outside the verified catalogue. Say you couldn't confirm it and suggest a human helper.",
             }
 
         await emit_ui_event({"type": "checklist", "checklist": checklist})

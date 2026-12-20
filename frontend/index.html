@@ -2,109 +2,207 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>SaathiLens — Scheme &amp; Document Helper</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+  <meta name="description" content="SaathiLens — Multilingual AI citizen assistant for India to understand government documents and discover verified welfare benefits in English, Hindi, and Marathi." />
+  <meta name="theme-color" content="#125B48" />
+  <title>SaathiLens — Understand documents. Discover your benefits.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link id="gfontsLink" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" media="print" />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" />
+  </noscript>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
-  <div class="phone-shell">
-    <header class="top-bar">
-      <div class="brand-wrap">
-        <span id="statusDot" class="brand-dot"></span>
-        <div>
-          <div class="brand-title">SaathiLens</div>
-          <div id="statusText" class="status-text">Ready</div>
-        </div>
+  <div class="app-shell">
+    <!-- Desktop Sidebar Rail -->
+    <aside class="desktop-rail" aria-label="Primary navigation">
+      <button class="brand-link" data-nav="home" type="button">
+        <span class="logo-slot"></span>
+        <span>
+          <span class="brand-name">SaathiLens</span>
+          <span class="brand-tag" data-i18n="tagline">Understand documents. Discover your benefits.</span>
+        </span>
+      </button>
+
+      <nav class="rail-nav" aria-label="Desktop sections">
+        <button class="rail-btn active" data-nav="home" type="button">
+          <span data-icon="home"></span><span data-i18n="nav_home">Home</span>
+        </button>
+        <button class="rail-btn" data-nav="schemes" type="button">
+          <span data-icon="schemes"></span><span data-i18n="nav_schemes">Schemes</span>
+        </button>
+        <button class="rail-btn rail-scan" data-nav="scan" type="button">
+          <span data-icon="scan"></span><span data-i18n="nav_scan">Scan</span>
+        </button>
+        <button class="rail-btn" data-nav="files" type="button">
+          <span data-icon="files"></span><span data-i18n="nav_files">My Files</span>
+        </button>
+        <button class="rail-btn" data-nav="profile" type="button">
+          <span data-icon="profile"></span><span data-i18n="nav_profile">Profile</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <span data-i18n="disclaimer_short">SaathiLens is an independent AI assistant. Final eligibility and approval are determined by the relevant government authority.</span>
       </div>
-      <button id="langChip" class="lang-chip" type="button" title="Switch spoken language">
-        हिन्दी • HI
-      </button>
-    </header>
+    </aside>
 
-    <div id="errorBanner" class="error-banner" hidden>
-      <span id="errorText"></span>
-      <button id="dismissErrorBtn" class="lang-chip" type="button">OK</button>
+    <div class="app-body">
+      <!-- Top Header -->
+      <header class="app-header">
+        <button class="brand-link" data-nav="home" type="button">
+          <span class="logo-slot"></span>
+          <span>
+            <span class="brand-name">SaathiLens</span>
+          </span>
+        </button>
+
+        <div class="header-actions">
+          <div class="lang-switcher" role="group" aria-label="Select language">
+            <button class="lang-btn active" data-lang="en" type="button">EN</button>
+            <button class="lang-btn" data-lang="hi" type="button">हिं</button>
+            <button class="lang-btn" data-lang="mr" type="button">मरा</button>
+          </div>
+          <button class="guest-pill" data-nav="profile" type="button" aria-label="Profile and settings">
+            <span data-icon="profile"></span>
+            <span data-i18n="guest">Guest</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Global Offline Network Banner -->
+      <div id="netOfflineBanner" class="offline-banner" hidden role="status">
+        <span data-icon="alert"></span>
+        <span data-i18n="net_offline">You are offline. Cached schemes and your session progress remain available.</span>
+      </div>
+
+      <!-- Main Workspace -->
+      <main class="main-content" id="mainContent">
+        <section id="view-home" class="view active" aria-label="Home"></section>
+        <section id="view-schemes" class="view" aria-label="Schemes"></section>
+        <section id="view-scheme-detail" class="view" aria-label="Scheme details"></section>
+        <section id="view-scan" class="view" aria-label="Smart Document Scanner"></section>
+        <section id="view-doc-intel" class="view" aria-label="Document Results"></section>
+        <section id="view-files" class="view" aria-label="My Files"></section>
+        <section id="view-profile" class="view" aria-label="Profile"></section>
+      </main>
     </div>
-
-    <main class="screens">
-      <!-- 1. Scan Screen -->
-      <section id="screen-scan" class="screen screen-scan active" aria-label="Scan">
-        <div class="camera-stage">
-          <video id="cameraPreview" autoplay playsinline muted></video>
-          <div class="scan-frame" aria-hidden="true"></div>
-          <div class="scan-hint">
-            <span id="scanPromptText">Point camera at a notice &amp; tap Start</span>
-            <a class="sample-link" href="/sample-notice.html" target="_blank" rel="noopener">Sample Notice</a>
-          </div>
-          <div id="liveCaptionBar" class="live-caption-bar">
-            Tap <strong>Start Talking</strong> and ask in हिन्दी, मराठी, or English.
-          </div>
-          <div class="scan-controls">
-            <button id="micBtn" class="mic-btn" type="button">
-              <span id="micBtnLabel">Start Talking</span>
-            </button>
-            <button id="camToggleBtn" class="cam-toggle-btn" type="button">Cam On</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. Explanation & Citations Screen -->
-      <section id="screen-explain" class="screen" aria-label="Explanation">
-        <h2 class="section-title">Explanation &amp; Sources</h2>
-        <div class="card">
-          <div class="muted" style="margin-bottom:6px;">Latest Answer</div>
-          <div id="explainAnswer" class="transcript-box">
-            Point at a document or ask about PM-KISAN, Ayushman Bharat PM-JAY, or Majhi Ladki Bahin Yojana.
-          </div>
-          <div class="verify-note">
-            Note: SaathiLens explains official guidelines in simple words and does not give legal or financial advice. Please verify final rules with the official office.
-          </div>
-        </div>
-
-        <h3 class="section-title" style="font-size:1.05rem;">Cited Official Guidelines</h3>
-        <div id="citationsList">
-          <div class="card muted">Citations (scheme, page, and official link) will appear here when a scheme is referenced.</div>
-        </div>
-      </section>
-
-      <!-- 3. Checklist Screen -->
-      <section id="screen-checklist" class="screen" aria-label="Checklist">
-        <h2 class="section-title">Eligibility &amp; Form Checklist</h2>
-        <div id="checklistContainer">
-          <div class="card muted">
-            Ask "Am I eligible?" or "How do I apply?" during your live session to generate a tappable checklist here.
-          </div>
-        </div>
-      </section>
-
-      <!-- 4. Handoff Screen -->
-      <section id="screen-handoff" class="screen" aria-label="Ask a Human Helper">
-        <h2 class="section-title">Human Helper Handoff</h2>
-        <div id="handoffContainer">
-          <div class="card muted">
-            If a question falls outside the verified guidelines, SaathiLens will pause guessing and show a human-helper card here.
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <nav class="bottom-nav" aria-label="Screens">
-      <button class="nav-btn active" data-screen="scan" type="button">
-        Scan<span class="nav-dot"></span>
-      </button>
-      <button class="nav-btn" data-screen="explain" type="button">
-        Explain<span class="nav-dot"></span>
-      </button>
-      <button class="nav-btn" data-screen="checklist" type="button">
-        Checklist<span class="nav-dot"></span>
-      </button>
-      <button class="nav-btn" data-screen="handoff" type="button">
-        Helper<span class="nav-dot"></span>
-      </button>
-    </nav>
   </div>
 
-  <canvas id="frameCanvas" hidden></canvas>
+  <!-- Persistent Ask Saathi Trigger -->
+  <button id="saathiFab" class="saathi-fab" type="button" aria-label="Ask Saathi voice and text assistant">
+    <span data-icon="mic"></span>
+    <span data-i18n="ask_saathi">Ask Saathi</span>
+  </button>
+
+  <!-- Mobile Bottom 5-Destination Navigation -->
+  <nav class="bottom-nav" aria-label="Mobile navigation">
+    <button class="nav-item active" data-nav="home" type="button">
+      <span data-icon="home"></span>
+      <span data-i18n="nav_home">Home</span>
+    </button>
+    <button class="nav-item" data-nav="schemes" type="button">
+      <span data-icon="schemes"></span>
+      <span data-i18n="nav_schemes">Schemes</span>
+    </button>
+    <button class="nav-item nav-item-scan" data-nav="scan" type="button">
+      <span data-icon="scan"></span>
+      <span data-i18n="nav_scan">Scan</span>
+    </button>
+    <button class="nav-item" data-nav="files" type="button">
+      <span data-icon="files"></span>
+      <span data-i18n="nav_files">My Files</span>
+    </button>
+    <button class="nav-item" data-nav="profile" type="button">
+      <span data-icon="profile"></span>
+      <span data-i18n="nav_profile">Profile</span>
+    </button>
+  </nav>
+
+  <!-- Saathi Voice-First & Conversational Assistant Sheet -->
+  <div id="saathiBackdrop" class="sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="saathiSheetTitle">
+    <div class="saathi-sheet">
+      <div class="sheet-header">
+        <div style="min-width:0;">
+          <strong id="saathiSheetTitle" data-i18n="saathi_title">Saathi — Personal Assistant</strong>
+          <div id="saathiDocContext" class="context-sub"></div>
+        </div>
+        <button id="closeSaathiBtn" class="btn btn-secondary btn-icon" type="button" aria-label="Close Saathi">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+
+      <div class="sheet-tabs">
+        <button id="tabSaathiQa" class="filter-chip active" type="button" data-i18n="saathi_tab_qa">Ask Saathi</button>
+        <button id="tabSaathiLive" class="filter-chip" type="button" data-i18n="saathi_tab_live">Gemini 4 Live Voice</button>
+      </div>
+
+      <!-- Conversational Voice-First + Text Q&A Panel -->
+      <div id="saathiQaPanel" class="sheet-panel">
+        <div id="saathiMessages" class="sheet-body"></div>
+
+        <!-- Contextual Follow-up Suggestions -->
+        <div id="saathiSuggestions" class="suggestion-strip" aria-label="Suggested follow-up questions"></div>
+
+        <div class="sheet-footer">
+          <!-- Voice Activity Bar (Listening / Speaking / Processing) -->
+          <div id="voiceStateBar" class="voice-state-bar" hidden>
+            <div class="mic-bars" id="micVisualizer" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <span id="voiceStateText" class="voice-state-text"></span>
+            <div class="voice-state-actions">
+              <button id="cancelVoiceBtn" class="btn btn-secondary btn-sm" type="button" hidden data-i18n="btn_cancel">Cancel</button>
+              <button id="stopSpeechBtn" class="btn btn-secondary btn-sm" type="button" hidden>
+                <span data-icon="stop"></span><span data-i18n="btn_stop_audio">Stop</span>
+              </button>
+              <button id="replaySpeechBtn" class="btn btn-secondary btn-sm" type="button" hidden>
+                <span data-icon="volume"></span><span data-i18n="btn_replay">Replay</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="composer-row">
+            <button id="pttBtn" class="mic-primary-btn" type="button" aria-label="Speak with microphone">
+              <span data-icon="mic"></span>
+            </button>
+            <input id="saathiInput" class="input-field" type="text" placeholder="Speak or type your question..." />
+            <button id="saathiSendBtn" class="btn btn-primary btn-icon" type="button" aria-label="Send message">
+              <span data-icon="send"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gemini 4 Live Real-Time Bidirectional Voice Panel -->
+      <div id="saathiLivePanel" class="sheet-panel" style="display:none;">
+        <div class="sheet-body">
+          <div class="card card-mint">
+            <strong style="display:block;margin-bottom:4px;">Gemini 4 Live Voice</strong>
+            <p style="margin:0;font-size:0.92rem;" data-i18n="live_desc">Real-time bidirectional voice powered by Gemini 4 Live. Speak naturally in Hindi, Marathi, or English.</p>
+          </div>
+          <div id="liveTranscriptBox" class="card" style="min-height:110px;font-size:0.96rem;"></div>
+          <div id="liveEventBox"></div>
+        </div>
+        <div class="sheet-footer">
+          <button id="liveToggleBtn" class="btn btn-primary btn-block" type="button">
+            <span data-icon="mic"></span>
+            <span id="liveToggleLabel" data-i18n="live_start">Start Live Voice Session</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Unified Document Upload Input (Images + PDF) -->
+  <input id="docUploadInput" type="file" accept="image/jpeg,image/png,image/webp,application/pdf" multiple hidden />
+  <canvas id="workCanvas" hidden></canvas>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="/icons.js"></script>
+  <script src="/i18n.js"></script>
   <script src="/app.js"></script>
 </body>
 </html>
